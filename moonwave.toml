@@ -3,6 +3,22 @@ gitRepoUrl = "https://github.com/fsjvdasw/DataFig"
 gitSourceBranch = "main"
 classOrder = ["DataFig", "Profile", "Leaderboard", "MockStore", "Signal", "Promise"]
 
+[home]
+enabled = true
+includeReadme = false
+
+[[home.features]]
+title = "Safe by Default"
+description = "Session locking with steal protection, exponential backoff retries, and a budget-aware request queue keep player data intact."
+
+[[home.features]]
+title = "Schemas & Migrations"
+description = "Runtime type validation, deep template reconciliation, built-in Roblox datatype serialization, and ordered version migrations."
+
+[[home.features]]
+title = "Full Feature Set"
+description = "Rolling backups with one-call rollback, offline global updates, cross-server channels, cached leaderboards, and wipe helpers."
+
 [docusaurus]
 tagline = "A safer replacement for DataStoreService"
 onBrokenLinks = "warn"
