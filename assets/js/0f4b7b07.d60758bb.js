@@ -1,0 +1,1 @@
+"use strict";(self.webpackChunkdocs=self.webpackChunkdocs||[]).push([[4371],{84410:a=>{a.exports=JSON.parse('{"sourceUrl":"https://github.com/fsjvdasw/DataFig/blob/main","baseUrl":"/DataFig/","classOrder":["DataFig","Profile","Leaderboard","MockStore","Signal","Promise"],"apiCategories":[]}')}}]);

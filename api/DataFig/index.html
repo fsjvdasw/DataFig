@@ -1,0 +1,582 @@
+<!doctype html>
+<html lang="en" dir="ltr" class="plugin-moonwave plugin-id-moonwave" data-has-hydrated="false">
+<head>
+<meta charset="UTF-8">
+<meta name="generator" content="Docusaurus v3.10.1">
+<title data-rh="true">DataFig</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:url" content="https://fsjvdasw.github.io/DataFig/api/DataFig"><meta data-rh="true" property="og:locale" content="en"><meta data-rh="true" name="docusaurus_locale" content="en"><meta data-rh="true" name="docusaurus_tag" content="default"><meta data-rh="true" name="docsearch:language" content="en"><meta data-rh="true" name="docsearch:docusaurus_tag" content="default"><meta data-rh="true" property="og:title" content="DataFig"><meta data-rh="true" name="description" content="DataFig holds every player profile for one server. Create one instance on the server
+and keep it in a module so every script uses the same one.
+
+```lua
+local DataFig = require(ReplicatedStorage.Packages.DataFig)
+
+local store = DataFig.new({
+	name = &quot;PlayerData&quot;,
+	template = {
+		Coins = 0,
+		Level = 1,
+		Inventory = {},
+	},
+	schema = {
+		Coins = DataFig.types.number,
+		Level = DataFig.types.number,
+		Inventory = DataFig.types.dictionary(DataFig.types.number),
+	},
+})
+
+local profile, err = store:LoadAsync(player.UserId)
+```
+
+DataFig is not a magic layer over DataStores. It uses the same DataStoreService
+limits, and it cannot recover data that Roblox did not store. It does make the hard
+parts safe: locks, retries, the budget, migrations, validation and shutdown."><meta data-rh="true" property="og:description" content="DataFig holds every player profile for one server. Create one instance on the server
+and keep it in a module so every script uses the same one.
+
+```lua
+local DataFig = require(ReplicatedStorage.Packages.DataFig)
+
+local store = DataFig.new({
+	name = &quot;PlayerData&quot;,
+	template = {
+		Coins = 0,
+		Level = 1,
+		Inventory = {},
+	},
+	schema = {
+		Coins = DataFig.types.number,
+		Level = DataFig.types.number,
+		Inventory = DataFig.types.dictionary(DataFig.types.number),
+	},
+})
+
+local profile, err = store:LoadAsync(player.UserId)
+```
+
+DataFig is not a magic layer over DataStores. It uses the same DataStoreService
+limits, and it cannot recover data that Roblox did not store. It does make the hard
+parts safe: locks, retries, the budget, migrations, validation and shutdown."><link data-rh="true" rel="canonical" href="https://fsjvdasw.github.io/DataFig/api/DataFig"><link data-rh="true" rel="alternate" href="https://fsjvdasw.github.io/DataFig/api/DataFig" hreflang="en"><link data-rh="true" rel="alternate" href="https://fsjvdasw.github.io/DataFig/api/DataFig" hreflang="x-default"><link rel="stylesheet" href="/DataFig/assets/css/styles.5ec48d9a.css">
+<script src="/DataFig/assets/js/runtime~main.2baf1542.js" defer="defer"></script>
+<script src="/DataFig/assets/js/main.b8feb796.js" defer="defer"></script>
+</head>
+<body>
+<svg style="display: none;"><defs>
+<symbol id="theme-svg-external-link" viewBox="0 0 24 24"><path fill="currentColor" d="M21 13v10h-21v-19h12v2h-10v15h17v-8h2zm3-12h-10.988l4.035 4-6.977 7.07 2.828 2.828 6.977-7.07 4.125 4.172v-11z"/></symbol>
+</defs></svg>
+<script>!function(){var t=function(){try{return new URLSearchParams(window.location.search).get("docusaurus-theme")}catch(t){}}()||function(){try{return window.localStorage.getItem("theme")}catch(t){}}();document.documentElement.setAttribute("data-theme",t||(window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")),document.documentElement.setAttribute("data-theme-choice",t||"system")}(),function(){try{const c=new URLSearchParams(window.location.search).entries();for(var[t,e]of c)if(t.startsWith("docusaurus-data-")){var a=t.replace("docusaurus-data-","data-");document.documentElement.setAttribute(a,e)}}catch(t){}}()</script><div id="__docusaurus"><div role="region" aria-label="Skip to main content"><a class="skipToContent_fXgn" href="#__docusaurus_skipToContent_fallback">Skip to main content</a></div><nav aria-label="Main" class="theme-layout-navbar navbar navbar--fixed-top"><div class="navbar__inner"><div class="theme-layout-navbar-left navbar__items"><button aria-label="Toggle navigation bar" aria-expanded="false" class="navbar__toggle clean-btn" type="button"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path stroke="currentColor" stroke-linecap="round" stroke-miterlimit="10" stroke-width="2" d="M4 7h22M4 15h22M4 23h22"></path></svg></button><a class="navbar__brand" href="/DataFig/"><b class="navbar__title text--truncate">DataFig</b></a><a class="navbar__item navbar__link" href="/DataFig/docs/intro">Docs</a><a aria-current="page" class="navbar__item navbar__link navbar__link--active" href="/DataFig/api/">API</a></div><div class="theme-layout-navbar-right navbar__items navbar__items--right"><a href="https://github.com/fsjvdasw/DataFig" target="_blank" rel="noopener noreferrer" class="navbar__item navbar__link">GitHub<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_nPIU"><use href="#theme-svg-external-link"></use></svg></a><div class="toggle_vylO colorModeToggle_DEke"><button class="clean-btn toggleButton_gllP toggleButtonDisabled_aARS" type="button" disabled="" title="system mode" aria-label="Switch between dark and light mode (currently system mode)"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="toggleIcon_g3eP lightToggleIcon_pyhR"><path fill="currentColor" d="M12,9c1.65,0,3,1.35,3,3s-1.35,3-3,3s-3-1.35-3-3S10.35,9,12,9 M12,7c-2.76,0-5,2.24-5,5s2.24,5,5,5s5-2.24,5-5 S14.76,7,12,7L12,7z M2,13l2,0c0.55,0,1-0.45,1-1s-0.45-1-1-1l-2,0c-0.55,0-1,0.45-1,1S1.45,13,2,13z M20,13l2,0c0.55,0,1-0.45,1-1 s-0.45-1-1-1l-2,0c-0.55,0-1,0.45-1,1S19.45,13,20,13z M11,2v2c0,0.55,0.45,1,1,1s1-0.45,1-1V2c0-0.55-0.45-1-1-1S11,1.45,11,2z M11,20v2c0,0.55,0.45,1,1,1s1-0.45,1-1v-2c0-0.55-0.45-1-1-1C11.45,19,11,19.45,11,20z M5.99,4.58c-0.39-0.39-1.03-0.39-1.41,0 c-0.39,0.39-0.39,1.03,0,1.41l1.06,1.06c0.39,0.39,1.03,0.39,1.41,0s0.39-1.03,0-1.41L5.99,4.58z M18.36,16.95 c-0.39-0.39-1.03-0.39-1.41,0c-0.39,0.39-0.39,1.03,0,1.41l1.06,1.06c0.39,0.39,1.03,0.39,1.41,0c0.39-0.39,0.39-1.03,0-1.41 L18.36,16.95z M19.42,5.99c0.39-0.39,0.39-1.03,0-1.41c-0.39-0.39-1.03-0.39-1.41,0l-1.06,1.06c-0.39,0.39-0.39,1.03,0,1.41 s1.03,0.39,1.41,0L19.42,5.99z M7.05,18.36c0.39-0.39,0.39-1.03,0-1.41c-0.39-0.39-1.03-0.39-1.41,0l-1.06,1.06 c-0.39,0.39-0.39,1.03,0,1.41s1.03,0.39,1.41,0L7.05,18.36z"></path></svg><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="toggleIcon_g3eP darkToggleIcon_wfgR"><path fill="currentColor" d="M9.37,5.51C9.19,6.15,9.1,6.82,9.1,7.5c0,4.08,3.32,7.4,7.4,7.4c0.68,0,1.35-0.09,1.99-0.27C17.45,17.19,14.93,19,12,19 c-3.86,0-7-3.14-7-7C5,9.07,6.81,6.55,9.37,5.51z M12,3c-4.97,0-9,4.03-9,9s4.03,9,9,9s9-4.03,9-9c0-0.46-0.04-0.92-0.1-1.36 c-0.98,1.37-2.58,2.26-4.4,2.26c-2.98,0-5.4-2.42-5.4-5.4c0-1.81,0.89-3.42,2.26-4.4C12.92,3.04,12.46,3,12,3L12,3z"></path></svg><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="toggleIcon_g3eP systemToggleIcon_QzmC"><path fill="currentColor" d="m12 21c4.971 0 9-4.029 9-9s-4.029-9-9-9-9 4.029-9 9 4.029 9 9 9zm4.95-13.95c1.313 1.313 2.05 3.093 2.05 4.95s-0.738 3.637-2.05 4.95c-1.313 1.313-3.093 2.05-4.95 2.05v-14c1.857 0 3.637 0.737 4.95 2.05z"></path></svg></button></div><div class="navbarSearchContainer_Bca1"><div class="navbar__search"><span aria-label="expand searchbar" role="button" class="search-icon" tabindex="0"></span><input id="search_input_react" type="search" placeholder="Loading..." aria-label="Search" class="navbar__search-input search-bar" disabled=""></div></div></div></div><div role="presentation" class="navbar-sidebar__backdrop"></div></nav><div id="__docusaurus_skipToContent_fallback" class="theme-layout-main main-wrapper mainWrapper_z2l0 docPageContainer_wNNk"><div class="docPage_Dpn1"><div class="docSidebarContainer_o_re"><div class="sidebar_njMd"><nav aria-label="Docs sidebar" class="menu thin-scrollbar menu_SIkG"><ul class="theme-doc-sidebar-menu menu__list"><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class="menu__link menu__link--active" aria-current="page" href="/DataFig/api/DataFig"><span title="​Data​Fig" class="linkLabel_WmDU">​Data​Fig</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class="menu__link" href="/DataFig/api/Profile"><span title="​Profile" class="linkLabel_WmDU">​Profile</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class="menu__link" href="/DataFig/api/Leaderboard"><span title="​Leaderboard" class="linkLabel_WmDU">​Leaderboard</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class="menu__link" href="/DataFig/api/MockStore"><span title="​Mock​Store" class="linkLabel_WmDU">​Mock​Store</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class="menu__link" href="/DataFig/api/Signal"><span title="​Signal" class="linkLabel_WmDU">​Signal</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class="menu__link" href="/DataFig/api/Promise"><span title="​Promise" class="linkLabel_WmDU">​Promise</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class="menu__link" href="/DataFig/api/Client"><span title="​Client" class="linkLabel_WmDU">​Client</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class="menu__link" href="/DataFig/api/Codec"><span title="​Codec" class="linkLabel_WmDU">​Codec</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class="menu__link" href="/DataFig/api/DataTypes"><span title="​Data​Types" class="linkLabel_WmDU">​Data​Types</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class="menu__link" href="/DataFig/api/DebugOverlay"><span title="​Debug​Overlay" class="linkLabel_WmDU">​Debug​Overlay</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class="menu__link" href="/DataFig/api/Logger"><span title="​Logger" class="linkLabel_WmDU">​Logger</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class="menu__link" href="/DataFig/api/Messaging"><span title="​Messaging" class="linkLabel_WmDU">​Messaging</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class="menu__link" href="/DataFig/api/Queue"><span title="​Queue" class="linkLabel_WmDU">​Queue</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class="menu__link" href="/DataFig/api/Replication"><span title="​Replication" class="linkLabel_WmDU">​Replication</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class="menu__link" href="/DataFig/api/Retry"><span title="​Retry" class="linkLabel_WmDU">​Retry</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class="menu__link" href="/DataFig/api/Schema"><span title="​Schema" class="linkLabel_WmDU">​Schema</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class="menu__link" href="/DataFig/api/Serializer"><span title="​Serializer" class="linkLabel_WmDU">​Serializer</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class="menu__link" href="/DataFig/api/Services"><span title="​Services" class="linkLabel_WmDU">​Services</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class="menu__link" href="/DataFig/api/Store"><span title="​Store" class="linkLabel_WmDU">​Store</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class="menu__link" href="/DataFig/api/Table"><span title="​Table" class="linkLabel_WmDU">​Table</span></a></li></ul></nav></div></div><main class="docMainContainer_HJE1"><div class="container padding-vert--lg"><div class="row"><div class="col docItemCol_MU3C"><div class="docItemContainer_Wv98"><article><div class="member_J0w1 markdown"><div class="tocCollapsible_ETCw theme-doc-toc-mobile tocMobile_oUs_"><button type="button" class="clean-btn tocCollapsibleButton_TO0P">On this page</button></div><header><h1 class="docTitle_mZRt" style="text-decoration:none"><span style="display:inline-block">Data</span><span style="display:inline-block">Fig</span></h1><div class="luaClassTags_EipM"></div><div>
+<p>
+  DataFig holds every player profile for one server. Create one instance on the server
+  and keep it in a module so every script uses the same one.
+</p>
+<pre class="language-lua"><code class="language-lua"><span class="token keyword">local</span> DataFig <span class="token operator">=</span> <span class="token function">require</span><span class="token punctuation">(</span>ReplicatedStorage<span class="token punctuation">.</span>Packages<span class="token punctuation">.</span>DataFig<span class="token punctuation">)</span>
+
+<span class="token keyword">local</span> store <span class="token operator">=</span> DataFig<span class="token punctuation">.</span><span class="token function">new</span><span class="token punctuation">(</span><span class="token punctuation">{</span>
+	name <span class="token operator">=</span> <span class="token string">"PlayerData"</span><span class="token punctuation">,</span>
+	template <span class="token operator">=</span> <span class="token punctuation">{</span>
+		Coins <span class="token operator">=</span> <span class="token number">0</span><span class="token punctuation">,</span>
+		Level <span class="token operator">=</span> <span class="token number">1</span><span class="token punctuation">,</span>
+		Inventory <span class="token operator">=</span> <span class="token punctuation">{</span><span class="token punctuation">}</span><span class="token punctuation">,</span>
+	<span class="token punctuation">}</span><span class="token punctuation">,</span>
+	schema <span class="token operator">=</span> <span class="token punctuation">{</span>
+		Coins <span class="token operator">=</span> DataFig<span class="token punctuation">.</span>types<span class="token punctuation">.</span>number<span class="token punctuation">,</span>
+		Level <span class="token operator">=</span> DataFig<span class="token punctuation">.</span>types<span class="token punctuation">.</span>number<span class="token punctuation">,</span>
+		Inventory <span class="token operator">=</span> DataFig<span class="token punctuation">.</span>types<span class="token punctuation">.</span><span class="token function">dictionary</span><span class="token punctuation">(</span>DataFig<span class="token punctuation">.</span>types<span class="token punctuation">.</span>number<span class="token punctuation">)</span><span class="token punctuation">,</span>
+	<span class="token punctuation">}</span><span class="token punctuation">,</span>
+<span class="token punctuation">}</span><span class="token punctuation">)</span>
+
+<span class="token keyword">local</span> profile<span class="token punctuation">,</span> err <span class="token operator">=</span> store<span class="token punctuation">:</span><span class="token function">LoadAsync</span><span class="token punctuation">(</span>player<span class="token punctuation">.</span>UserId<span class="token punctuation">)</span>
+</code></pre>
+<p>
+  DataFig is not a magic layer over DataStores. It uses the same DataStoreService
+  limits, and it cannot recover data that Roblox did not store. It does make the hard
+  parts safe: locks, retries, the budget, migrations, validation and shutdown.
+</p>
+</div></header><h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="functions">Functions<a href="#functions" class="hash-link" aria-label="Direct link to Functions" title="Direct link to Functions" translate="no">​</a></h2><div class="divider_rE5g"></div><h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="new"><code style="text-decoration:none">new</code><a href="#new" class="hash-link" aria-label="Direct link to new" title="Direct link to new" translate="no">​</a></h3><div class="repositoryDetailsContainer_BPdw"><a class="sourceButton_sEho" href="https://github.com/fsjvdasw/DataFig/blob/main/src/DataFig/init.luau#L229"><div class="sourceButtonText_Vh0m">&lt;/&gt;</div></a></div><div class="memberString_GwaU"><code>DataFig<!-- -->.</code><code class="green_DgR4">new</code><code>(</code><code>config<!-- -->: </code><code class="blue_P4bS">Config</code><code>) → </code><code class="blue_P4bS"><a style="text-decoration:underline;color:inherit" href="https://developer.roblox.com/en-us/api-reference/class/DataStore" target="_blank" rel="noopener noreferrer">DataStore<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" x="0px" y="0px" viewBox="0 0 100 100" width="15" height="15" class="icon outbound" style="color:gray;vertical-align:middle;margin-left:2px"><path fill="currentColor" d="M18.8,85.1h56l0,0c2.2,0,4-1.8,4-4v-32h-8v28h-48v-48h28v-8h-32l0,0c-2.2,0-4,1.8-4,4v56C14.8,83.3,16.6,85.1,18.8,85.1z"></path> <polygon fill="currentColor" points="45.7,48.7 51.3,54.3 77.2,28.5 77.2,37.2 85.2,37.2 85.2,14.9 62.8,14.9 62.8,22.9 71.5,22.9"></polygon></svg></a></code></div><div>
+<p>Creates a DataFig instance.</p>
+</div><div class="divider_rE5g"></div><h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="IsMock"><code style="text-decoration:none">IsMock</code><a href="#IsMock" class="hash-link" aria-label="Direct link to IsMock" title="Direct link to IsMock" translate="no">​</a></h3><div class="repositoryDetailsContainer_BPdw"><a class="sourceButton_sEho" href="https://github.com/fsjvdasw/DataFig/blob/main/src/DataFig/init.luau#L524"><div class="sourceButtonText_Vh0m">&lt;/&gt;</div></a></div><div class="memberString_GwaU"><code>DataFig<!-- -->:</code><code class="green_DgR4">IsMock</code><code>(</code><code>) → </code><code class="blue_P4bS">boolean</code></div><div>
+<p>Returns true when DataFig uses the in-memory mock store.</p>
+</div><div class="divider_rE5g"></div><h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="LoadAsync"><code style="text-decoration:none">LoadAsync</code><a href="#LoadAsync" class="hash-link" aria-label="Direct link to LoadAsync" title="Direct link to LoadAsync" translate="no">​</a></h3><span class="badge_Ba2I" style="color:#f1c40f"><span class="badgeTooltip_cWXP">This is a yielding function. When called, it will pause the Lua thread that called the function until a result is ready to be returned, without interrupting other scripts.</span><span class="badgeToolTipTail_H9D_"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="#f1c40f" role="img" aria-label="This is a yielding function. When called, it will pause the Lua thread that called the function until a result is ready to be returned, without interrupting other scripts."><path d="M96.4 11.9c-1.4-2.5-4-4-6.9-4H10.8c-2.9 0-5.4 1.5-6.9 4-1.4 2.5-1.4 5.5 0 7.9L43.3 88c1.4 2.5 4 4 6.9 4 2.9 0 5.4-1.5 6.9-4l39.3-68.2c1.4-2.4 1.4-5.4 0-7.9zM46.3 54.5c1.1-1.1 2.3-1.6 3.8-1.6s2.8.5 3.8 1.6c1.1 1.1 1.6 2.3 1.6 3.8s-.5 2.8-1.6 3.8c-1.1 1.1-2.3 1.6-3.8 1.6s-2.8-.5-3.8-1.6c-1.1-1.1-1.6-2.3-1.6-3.8.1-1.5.6-2.8 1.6-3.8zm-.5-4.9V21.8h8.8v27.8h-8.8z"></path></svg> <!-- -->Yields</span></span><div class="repositoryDetailsContainer_BPdw"><a class="sourceButton_sEho" href="https://github.com/fsjvdasw/DataFig/blob/main/src/DataFig/init.luau#L537"><div class="sourceButtonText_Vh0m">&lt;/&gt;</div></a></div><div class="memberString_GwaU"><code>DataFig<!-- -->:</code><code class="green_DgR4">LoadAsync</code><code>(</code><div class="inset_uKQm"><div><code>userId<!-- -->: </code><code class="blue_P4bS">number</code><code>,</code></div><div><code>options<!-- -->: </code><code class="purple_ieR2">{</code><code>readOnly<!-- -->: </code><code class="blue_P4bS">boolean?</code><code class="purple_ieR2">}</code><code class="blue_P4bS">?</code></div></div><code>) → </code><code class="purple_ieR2">(</code><div class="inset_uKQm"><code class="blue_P4bS"><a style="text-decoration:underline;color:inherit" href="/DataFig/api/Profile">Profile?</a></code><code class="purple_ieR2">,</code></div><div class="inset_uKQm"><code class="blue_P4bS">string?</code></div><code class="purple_ieR2">)</code></div><div>
+<p>
+  Loads a profile and yields. Returns the profile, or nil and an error string when the
+  profile is locked by another server or the data cannot load.
+</p>
+</div><div class="divider_rE5g"></div><h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="Load"><code style="text-decoration:none">Load</code><a href="#Load" class="hash-link" aria-label="Direct link to Load" title="Direct link to Load" translate="no">​</a></h3><div class="repositoryDetailsContainer_BPdw"><a class="sourceButton_sEho" href="https://github.com/fsjvdasw/DataFig/blob/main/src/DataFig/init.luau#L713"><div class="sourceButtonText_Vh0m">&lt;/&gt;</div></a></div><div class="memberString_GwaU"><code>DataFig<!-- -->:</code><code class="green_DgR4">Load</code><code>(</code><div class="inset_uKQm"><div><code>userId<!-- -->: </code><code class="blue_P4bS">number</code><code>,</code></div><div><code>options<!-- -->: </code><code class="purple_ieR2">{</code><code>readOnly<!-- -->: </code><code class="blue_P4bS">boolean?</code><code class="purple_ieR2">}</code><code class="blue_P4bS">?</code></div></div><code>) → </code><code class="blue_P4bS"><a style="text-decoration:underline;color:inherit" href="/DataFig/api/Promise">Promise</a></code></div><div>
+<p>Loads a profile and returns a Promise.</p>
+</div><div class="divider_rE5g"></div><h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="GetProfile"><code style="text-decoration:none">GetProfile</code><a href="#GetProfile" class="hash-link" aria-label="Direct link to GetProfile" title="Direct link to GetProfile" translate="no">​</a></h3><div class="repositoryDetailsContainer_BPdw"><a class="sourceButton_sEho" href="https://github.com/fsjvdasw/DataFig/blob/main/src/DataFig/init.luau#L725"><div class="sourceButtonText_Vh0m">&lt;/&gt;</div></a></div><div class="memberString_GwaU"><code>DataFig<!-- -->:</code><code class="green_DgR4">GetProfile</code><code>(</code><code>userId<!-- -->: </code><code class="blue_P4bS">number</code><code>) → </code><code class="blue_P4bS"><a style="text-decoration:underline;color:inherit" href="/DataFig/api/Profile">Profile?</a></code></div><div>
+<p>Returns the active profile for a user, or nil.</p>
+</div><div class="divider_rE5g"></div><h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="SaveAllAsync"><code style="text-decoration:none">SaveAllAsync</code><a href="#SaveAllAsync" class="hash-link" aria-label="Direct link to SaveAllAsync" title="Direct link to SaveAllAsync" translate="no">​</a></h3><span class="badge_Ba2I" style="color:#f1c40f"><span class="badgeTooltip_cWXP">This is a yielding function. When called, it will pause the Lua thread that called the function until a result is ready to be returned, without interrupting other scripts.</span><span class="badgeToolTipTail_H9D_"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="#f1c40f" role="img" aria-label="This is a yielding function. When called, it will pause the Lua thread that called the function until a result is ready to be returned, without interrupting other scripts."><path d="M96.4 11.9c-1.4-2.5-4-4-6.9-4H10.8c-2.9 0-5.4 1.5-6.9 4-1.4 2.5-1.4 5.5 0 7.9L43.3 88c1.4 2.5 4 4 6.9 4 2.9 0 5.4-1.5 6.9-4l39.3-68.2c1.4-2.4 1.4-5.4 0-7.9zM46.3 54.5c1.1-1.1 2.3-1.6 3.8-1.6s2.8.5 3.8 1.6c1.1 1.1 1.6 2.3 1.6 3.8s-.5 2.8-1.6 3.8c-1.1 1.1-2.3 1.6-3.8 1.6s-2.8-.5-3.8-1.6c-1.1-1.1-1.6-2.3-1.6-3.8.1-1.5.6-2.8 1.6-3.8zm-.5-4.9V21.8h8.8v27.8h-8.8z"></path></svg> <!-- -->Yields</span></span><div class="repositoryDetailsContainer_BPdw"><a class="sourceButton_sEho" href="https://github.com/fsjvdasw/DataFig/blob/main/src/DataFig/init.luau#L1009"><div class="sourceButtonText_Vh0m">&lt;/&gt;</div></a></div><div class="memberString_GwaU"><code>DataFig<!-- -->:</code><code class="green_DgR4">SaveAllAsync</code><code>(</code><code>options<!-- -->: </code><code class="purple_ieR2">{</code><code>force<!-- -->: </code><code class="blue_P4bS">boolean</code><code class="purple_ieR2">}</code><code class="blue_P4bS">?</code><code>) → </code><code class="purple_ieR2">(</code><div class="inset_uKQm"><code class="blue_P4bS">boolean</code><code class="purple_ieR2">,</code></div><div class="inset_uKQm"><code class="blue_P4bS">any</code></div><code class="purple_ieR2">)</code></div><div>
+<p>Saves every active profile in parallel and yields.</p>
+</div><div class="divider_rE5g"></div><h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="SaveAll"><code style="text-decoration:none">SaveAll</code><a href="#SaveAll" class="hash-link" aria-label="Direct link to SaveAll" title="Direct link to SaveAll" translate="no">​</a></h3><div class="repositoryDetailsContainer_BPdw"><a class="sourceButton_sEho" href="https://github.com/fsjvdasw/DataFig/blob/main/src/DataFig/init.luau#L1044"><div class="sourceButtonText_Vh0m">&lt;/&gt;</div></a></div><div class="memberString_GwaU"><code>DataFig<!-- -->:</code><code class="green_DgR4">SaveAll</code><code>(</code><code>options<!-- -->: </code><code class="purple_ieR2">{</code><code>force<!-- -->: </code><code class="blue_P4bS">boolean</code><code class="purple_ieR2">}</code><code class="blue_P4bS">?</code><code>) → </code><code class="blue_P4bS"><a style="text-decoration:underline;color:inherit" href="/DataFig/api/Promise">Promise</a></code></div><div>
+<p>Saves every active profile and returns a Promise.</p>
+</div><div class="divider_rE5g"></div><h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="WipeUserAsync"><code style="text-decoration:none">WipeUserAsync</code><a href="#WipeUserAsync" class="hash-link" aria-label="Direct link to WipeUserAsync" title="Direct link to WipeUserAsync" translate="no">​</a></h3><span class="badge_Ba2I" style="color:#f1c40f"><span class="badgeTooltip_cWXP">This is a yielding function. When called, it will pause the Lua thread that called the function until a result is ready to be returned, without interrupting other scripts.</span><span class="badgeToolTipTail_H9D_"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="#f1c40f" role="img" aria-label="This is a yielding function. When called, it will pause the Lua thread that called the function until a result is ready to be returned, without interrupting other scripts."><path d="M96.4 11.9c-1.4-2.5-4-4-6.9-4H10.8c-2.9 0-5.4 1.5-6.9 4-1.4 2.5-1.4 5.5 0 7.9L43.3 88c1.4 2.5 4 4 6.9 4 2.9 0 5.4-1.5 6.9-4l39.3-68.2c1.4-2.4 1.4-5.4 0-7.9zM46.3 54.5c1.1-1.1 2.3-1.6 3.8-1.6s2.8.5 3.8 1.6c1.1 1.1 1.6 2.3 1.6 3.8s-.5 2.8-1.6 3.8c-1.1 1.1-2.3 1.6-3.8 1.6s-2.8-.5-3.8-1.6c-1.1-1.1-1.6-2.3-1.6-3.8.1-1.5.6-2.8 1.6-3.8zm-.5-4.9V21.8h8.8v27.8h-8.8z"></path></svg> <!-- -->Yields</span></span><div class="repositoryDetailsContainer_BPdw"><a class="sourceButton_sEho" href="https://github.com/fsjvdasw/DataFig/blob/main/src/DataFig/init.luau#L1062"><div class="sourceButtonText_Vh0m">&lt;/&gt;</div></a></div><div class="memberString_GwaU"><code>DataFig<!-- -->:</code><code class="green_DgR4">WipeUserAsync</code><code>(</code><code>userId<!-- -->: </code><code class="blue_P4bS">number</code><code>) → </code><code class="purple_ieR2">(</code><div class="inset_uKQm"><code class="blue_P4bS">boolean</code><code class="purple_ieR2">,</code></div><div class="inset_uKQm"><code class="blue_P4bS">any</code></div><code class="purple_ieR2">)</code></div><div>
+<p>
+  Wipes every DataFig record for a user: data, backups, global updates, the session
+  lock, ordered leaderboard entries and the saved versions that Roblox lets DataFig
+  remove.
+</p>
+<p>
+  Use this for a Roblox data deletion request. Roblox keeps its own internal copies for
+  a time, and DataFig cannot reach those.
+</p>
+</div><div class="divider_rE5g"></div><h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="WipeUser"><code style="text-decoration:none">WipeUser</code><a href="#WipeUser" class="hash-link" aria-label="Direct link to WipeUser" title="Direct link to WipeUser" translate="no">​</a></h3><div class="repositoryDetailsContainer_BPdw"><a class="sourceButton_sEho" href="https://github.com/fsjvdasw/DataFig/blob/main/src/DataFig/init.luau#L1117"><div class="sourceButtonText_Vh0m">&lt;/&gt;</div></a></div><div class="memberString_GwaU"><code>DataFig<!-- -->:</code><code class="green_DgR4">WipeUser</code><code>(</code><code>userId<!-- -->: </code><code class="blue_P4bS">number</code><code>) → </code><code class="blue_P4bS"><a style="text-decoration:underline;color:inherit" href="/DataFig/api/Promise">Promise</a></code></div><div>
+<p>Wipes every record for a user and returns a Promise.</p>
+</div><div class="divider_rE5g"></div><h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="AddGlobalUpdateAsync"><code style="text-decoration:none">AddGlobalUpdateAsync</code><a href="#AddGlobalUpdateAsync" class="hash-link" aria-label="Direct link to AddGlobalUpdateAsync" title="Direct link to AddGlobalUpdateAsync" translate="no">​</a></h3><span class="badge_Ba2I" style="color:#f1c40f"><span class="badgeTooltip_cWXP">This is a yielding function. When called, it will pause the Lua thread that called the function until a result is ready to be returned, without interrupting other scripts.</span><span class="badgeToolTipTail_H9D_"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="#f1c40f" role="img" aria-label="This is a yielding function. When called, it will pause the Lua thread that called the function until a result is ready to be returned, without interrupting other scripts."><path d="M96.4 11.9c-1.4-2.5-4-4-6.9-4H10.8c-2.9 0-5.4 1.5-6.9 4-1.4 2.5-1.4 5.5 0 7.9L43.3 88c1.4 2.5 4 4 6.9 4 2.9 0 5.4-1.5 6.9-4l39.3-68.2c1.4-2.4 1.4-5.4 0-7.9zM46.3 54.5c1.1-1.1 2.3-1.6 3.8-1.6s2.8.5 3.8 1.6c1.1 1.1 1.6 2.3 1.6 3.8s-.5 2.8-1.6 3.8c-1.1 1.1-2.3 1.6-3.8 1.6s-2.8-.5-3.8-1.6c-1.1-1.1-1.6-2.3-1.6-3.8.1-1.5.6-2.8 1.6-3.8zm-.5-4.9V21.8h8.8v27.8h-8.8z"></path></svg> <!-- -->Yields</span></span><div class="repositoryDetailsContainer_BPdw"><a class="sourceButton_sEho" href="https://github.com/fsjvdasw/DataFig/blob/main/src/DataFig/init.luau#L1137"><div class="sourceButtonText_Vh0m">&lt;/&gt;</div></a></div><div class="memberString_GwaU"><code>DataFig<!-- -->:</code><code class="green_DgR4">AddGlobalUpdateAsync</code><code>(</code><div class="inset_uKQm"><div><code>userId<!-- -->: </code><code class="blue_P4bS">number</code><code>,</code></div><div><code>updateType<!-- -->: </code><code class="blue_P4bS">string</code><code>,</code></div><div><code>data<!-- -->: </code><code class="blue_P4bS">any</code></div></div><code>) → </code><code class="purple_ieR2">(</code><div class="inset_uKQm"><code class="blue_P4bS">boolean</code><code class="purple_ieR2">,</code></div><div class="inset_uKQm"><code class="blue_P4bS">any</code></div><code class="purple_ieR2">)</code></div><div>
+<p>
+  Adds a global update for a user. The update is stored and arrives on the next load,
+  even when the player is offline.
+</p>
+<pre class="language-lua"><code class="language-lua">store<span class="token punctuation">:</span><span class="token function">AddGlobalUpdateAsync</span><span class="token punctuation">(</span>userId<span class="token punctuation">,</span> <span class="token string">"Gift"</span><span class="token punctuation">,</span> <span class="token punctuation">{</span> item <span class="token operator">=</span> <span class="token string">"Sword"</span><span class="token punctuation">,</span> amount <span class="token operator">=</span> <span class="token number">1</span> <span class="token punctuation">}</span><span class="token punctuation">)</span>
+</code></pre>
+</div><div class="divider_rE5g"></div><h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="AddGlobalUpdate"><code style="text-decoration:none">AddGlobalUpdate</code><a href="#AddGlobalUpdate" class="hash-link" aria-label="Direct link to AddGlobalUpdate" title="Direct link to AddGlobalUpdate" translate="no">​</a></h3><div class="repositoryDetailsContainer_BPdw"><a class="sourceButton_sEho" href="https://github.com/fsjvdasw/DataFig/blob/main/src/DataFig/init.luau#L1181"><div class="sourceButtonText_Vh0m">&lt;/&gt;</div></a></div><div class="memberString_GwaU"><code>DataFig<!-- -->:</code><code class="green_DgR4">AddGlobalUpdate</code><code>(</code><div class="inset_uKQm"><div><code>userId<!-- -->: </code><code class="blue_P4bS">number</code><code>,</code></div><div><code>updateType<!-- -->: </code><code class="blue_P4bS">string</code><code>,</code></div><div><code>data<!-- -->: </code><code class="blue_P4bS">any</code></div></div><code>) → </code><code class="blue_P4bS"><a style="text-decoration:underline;color:inherit" href="/DataFig/api/Promise">Promise</a></code></div><div>
+<p>Adds a global update and returns a Promise.</p>
+</div><div class="divider_rE5g"></div><h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="GetGlobalUpdatesAsync"><code style="text-decoration:none">GetGlobalUpdatesAsync</code><a href="#GetGlobalUpdatesAsync" class="hash-link" aria-label="Direct link to GetGlobalUpdatesAsync" title="Direct link to GetGlobalUpdatesAsync" translate="no">​</a></h3><span class="badge_Ba2I" style="color:#f1c40f"><span class="badgeTooltip_cWXP">This is a yielding function. When called, it will pause the Lua thread that called the function until a result is ready to be returned, without interrupting other scripts.</span><span class="badgeToolTipTail_H9D_"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="#f1c40f" role="img" aria-label="This is a yielding function. When called, it will pause the Lua thread that called the function until a result is ready to be returned, without interrupting other scripts."><path d="M96.4 11.9c-1.4-2.5-4-4-6.9-4H10.8c-2.9 0-5.4 1.5-6.9 4-1.4 2.5-1.4 5.5 0 7.9L43.3 88c1.4 2.5 4 4 6.9 4 2.9 0 5.4-1.5 6.9-4l39.3-68.2c1.4-2.4 1.4-5.4 0-7.9zM46.3 54.5c1.1-1.1 2.3-1.6 3.8-1.6s2.8.5 3.8 1.6c1.1 1.1 1.6 2.3 1.6 3.8s-.5 2.8-1.6 3.8c-1.1 1.1-2.3 1.6-3.8 1.6s-2.8-.5-3.8-1.6c-1.1-1.1-1.6-2.3-1.6-3.8.1-1.5.6-2.8 1.6-3.8zm-.5-4.9V21.8h8.8v27.8h-8.8z"></path></svg> <!-- -->Yields</span></span><div class="repositoryDetailsContainer_BPdw"><a class="sourceButton_sEho" href="https://github.com/fsjvdasw/DataFig/blob/main/src/DataFig/init.luau#L1194"><div class="sourceButtonText_Vh0m">&lt;/&gt;</div></a></div><div class="memberString_GwaU"><code>DataFig<!-- -->:</code><code class="green_DgR4">GetGlobalUpdatesAsync</code><code>(</code><code>userId<!-- -->: </code><code class="blue_P4bS">number</code><code>) → </code><code class="purple_ieR2">(</code><div class="inset_uKQm"><code class="blue_P4bS">boolean</code><code class="purple_ieR2">,</code></div><div class="inset_uKQm"><code class="blue_P4bS">any</code></div><code class="purple_ieR2">)</code></div><div>
+<p>Returns the pending global updates for a user, online or offline.</p>
+</div><div class="divider_rE5g"></div><h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="GetLeaderboard"><code style="text-decoration:none">GetLeaderboard</code><a href="#GetLeaderboard" class="hash-link" aria-label="Direct link to GetLeaderboard" title="Direct link to GetLeaderboard" translate="no">​</a></h3><div class="repositoryDetailsContainer_BPdw"><a class="sourceButton_sEho" href="https://github.com/fsjvdasw/DataFig/blob/main/src/DataFig/init.luau#L1205"><div class="sourceButtonText_Vh0m">&lt;/&gt;</div></a></div><div class="memberString_GwaU"><code>DataFig<!-- -->:</code><code class="green_DgR4">GetLeaderboard</code><code>(</code><div class="inset_uKQm"><div><code>name<!-- -->: </code><code class="blue_P4bS">string</code><code>,</code></div><div><code>options<!-- -->: </code><code class="purple_ieR2">{</code><div class="inset_uKQm"><code>pageSize<!-- -->: </code><code class="blue_P4bS">number?</code><code class="purple_ieR2">,</code></div><div class="inset_uKQm"><code>refreshInterval<!-- -->: </code><code class="blue_P4bS">number?</code><code class="purple_ieR2">,</code></div><div class="inset_uKQm"><code>orderedDataStoreName<!-- -->: </code><code class="blue_P4bS">string?</code></div><code class="purple_ieR2">}</code><code class="blue_P4bS">?</code></div></div><code>) → </code><code class="blue_P4bS"><a style="text-decoration:underline;color:inherit" href="/DataFig/api/Leaderboard">Leaderboard</a></code></div><div>
+<p>Returns a cached leaderboard for this game.</p>
+</div><div class="divider_rE5g"></div><h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="GetChannel"><code style="text-decoration:none">GetChannel</code><a href="#GetChannel" class="hash-link" aria-label="Direct link to GetChannel" title="Direct link to GetChannel" translate="no">​</a></h3><div class="repositoryDetailsContainer_BPdw"><a class="sourceButton_sEho" href="https://github.com/fsjvdasw/DataFig/blob/main/src/DataFig/init.luau#L1232"><div class="sourceButtonText_Vh0m">&lt;/&gt;</div></a></div><div class="memberString_GwaU"><code>DataFig<!-- -->:</code><code class="green_DgR4">GetChannel</code><code>(</code><code>name<!-- -->: </code><code class="blue_P4bS">string</code><code>) → </code><code class="blue_P4bS"><a style="text-decoration:underline;color:inherit" href="/DataFig/api/Messaging">Messaging</a></code></div><div>
+<p>
+  Returns a cross server channel. Use it for live sync between servers, such as trades
+  or party data.
+</p>
+</div><div class="divider_rE5g"></div><h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="GetMetrics"><code style="text-decoration:none">GetMetrics</code><a href="#GetMetrics" class="hash-link" aria-label="Direct link to GetMetrics" title="Direct link to GetMetrics" translate="no">​</a></h3><div class="repositoryDetailsContainer_BPdw"><a class="sourceButton_sEho" href="https://github.com/fsjvdasw/DataFig/blob/main/src/DataFig/init.luau#L1282"><div class="sourceButtonText_Vh0m">&lt;/&gt;</div></a></div><div class="memberString_GwaU"><code>DataFig<!-- -->:</code><code class="green_DgR4">GetMetrics</code><code>(</code><code>) → </code><code class="purple_ieR2">{</code><span><code>[</code><code class="blue_P4bS">string</code><code>]</code></span><code>: </code><code class="blue_P4bS">any</code><code class="purple_ieR2">}</code></div><div>
+<p>Returns the live counters of this instance.</p>
+</div><div class="divider_rE5g"></div><h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="EnableDebugOverlay"><code style="text-decoration:none">EnableDebugOverlay</code><a href="#EnableDebugOverlay" class="hash-link" aria-label="Direct link to EnableDebugOverlay" title="Direct link to EnableDebugOverlay" translate="no">​</a></h3><div class="repositoryDetailsContainer_BPdw"><a class="sourceButton_sEho" href="https://github.com/fsjvdasw/DataFig/blob/main/src/DataFig/init.luau#L1304"><div class="sourceButtonText_Vh0m">&lt;/&gt;</div></a></div><div class="memberString_GwaU"><code>DataFig<!-- -->:</code><code class="green_DgR4">EnableDebugOverlay</code><code>(</code><code>) → </code><code class="purple_ieR2">(</code><code class="purple_ieR2">)</code></div><div>
+<p>
+  Publishes the counters for the client debug panel. Turn <code>config.debugOverlay</code> on in
+  a test place, not in a live game.
+</p>
+</div><div class="divider_rE5g"></div><h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="Shutdown"><code style="text-decoration:none">Shutdown</code><a href="#Shutdown" class="hash-link" aria-label="Direct link to Shutdown" title="Direct link to Shutdown" translate="no">​</a></h3><span class="badge_Ba2I" style="color:#f1c40f"><span class="badgeTooltip_cWXP">This is a yielding function. When called, it will pause the Lua thread that called the function until a result is ready to be returned, without interrupting other scripts.</span><span class="badgeToolTipTail_H9D_"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="#f1c40f" role="img" aria-label="This is a yielding function. When called, it will pause the Lua thread that called the function until a result is ready to be returned, without interrupting other scripts."><path d="M96.4 11.9c-1.4-2.5-4-4-6.9-4H10.8c-2.9 0-5.4 1.5-6.9 4-1.4 2.5-1.4 5.5 0 7.9L43.3 88c1.4 2.5 4 4 6.9 4 2.9 0 5.4-1.5 6.9-4l39.3-68.2c1.4-2.4 1.4-5.4 0-7.9zM46.3 54.5c1.1-1.1 2.3-1.6 3.8-1.6s2.8.5 3.8 1.6c1.1 1.1 1.6 2.3 1.6 3.8s-.5 2.8-1.6 3.8c-1.1 1.1-2.3 1.6-3.8 1.6s-2.8-.5-3.8-1.6c-1.1-1.1-1.6-2.3-1.6-3.8.1-1.5.6-2.8 1.6-3.8zm-.5-4.9V21.8h8.8v27.8h-8.8z"></path></svg> <!-- -->Yields</span></span><div class="repositoryDetailsContainer_BPdw"><a class="sourceButton_sEho" href="https://github.com/fsjvdasw/DataFig/blob/main/src/DataFig/init.luau#L1328"><div class="sourceButtonText_Vh0m">&lt;/&gt;</div></a></div><div class="memberString_GwaU"><code>DataFig<!-- -->:</code><code class="green_DgR4">Shutdown</code><code>(</code><code>timeout<!-- -->: </code><code class="blue_P4bS">number?</code><code>) → </code><code class="purple_ieR2">(</code><code class="purple_ieR2">)</code></div><div>
+<p>
+  Saves every active profile in parallel and releases the session locks. DataFig calls
+  this from <code>BindToClose</code>.
+</p>
+</div><div class="divider_rE5g"></div><h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="Destroy"><code style="text-decoration:none">Destroy</code><a href="#Destroy" class="hash-link" aria-label="Direct link to Destroy" title="Direct link to Destroy" translate="no">​</a></h3><div class="repositoryDetailsContainer_BPdw"><a class="sourceButton_sEho" href="https://github.com/fsjvdasw/DataFig/blob/main/src/DataFig/init.luau#L1383"><div class="sourceButtonText_Vh0m">&lt;/&gt;</div></a></div><div class="memberString_GwaU"><code>DataFig<!-- -->:</code><code class="green_DgR4">Destroy</code><code>(</code><code>) → </code><code class="purple_ieR2">(</code><code class="purple_ieR2">)</code></div><div>
+<p>
+  Stops the loops and releases every resource. Profiles are not saved. Call
+  <code>Shutdown</code> or release each profile first.
+</p>
+</div></div></article></div><details><summary>Show raw api</summary><pre style="max-width:100%;white-space:pre-wrap">{
+    &quot;functions&quot;: [
+        {
+            &quot;name&quot;: &quot;new&quot;,
+            &quot;desc&quot;: &quot;Creates a DataFig instance.&quot;,
+            &quot;params&quot;: [
+                {
+                    &quot;name&quot;: &quot;config&quot;,
+                    &quot;desc&quot;: &quot;&quot;,
+                    &quot;lua_type&quot;: &quot;Config&quot;
+                }
+            ],
+            &quot;returns&quot;: [
+                {
+                    &quot;desc&quot;: &quot;&quot;,
+                    &quot;lua_type&quot;: &quot;DataStore&quot;
+                }
+            ],
+            &quot;function_type&quot;: &quot;static&quot;,
+            &quot;source&quot;: {
+                &quot;line&quot;: 229,
+                &quot;path&quot;: &quot;src/DataFig/init.luau&quot;
+            }
+        },
+        {
+            &quot;name&quot;: &quot;IsMock&quot;,
+            &quot;desc&quot;: &quot;Returns true when DataFig uses the in-memory mock store.&quot;,
+            &quot;params&quot;: [],
+            &quot;returns&quot;: [
+                {
+                    &quot;desc&quot;: &quot;&quot;,
+                    &quot;lua_type&quot;: &quot;boolean&quot;
+                }
+            ],
+            &quot;function_type&quot;: &quot;method&quot;,
+            &quot;source&quot;: {
+                &quot;line&quot;: 524,
+                &quot;path&quot;: &quot;src/DataFig/init.luau&quot;
+            }
+        },
+        {
+            &quot;name&quot;: &quot;LoadAsync&quot;,
+            &quot;desc&quot;: &quot;Loads a profile and yields. Returns the profile, or nil and an error string when the\nprofile is locked by another server or the data cannot load.&quot;,
+            &quot;params&quot;: [
+                {
+                    &quot;name&quot;: &quot;userId&quot;,
+                    &quot;desc&quot;: &quot;&quot;,
+                    &quot;lua_type&quot;: &quot;number&quot;
+                },
+                {
+                    &quot;name&quot;: &quot;options&quot;,
+                    &quot;desc&quot;: &quot;&quot;,
+                    &quot;lua_type&quot;: &quot;{ readOnly: boolean? }?&quot;
+                }
+            ],
+            &quot;returns&quot;: [
+                {
+                    &quot;desc&quot;: &quot;&quot;,
+                    &quot;lua_type&quot;: &quot;(Profile?, string?)&quot;
+                }
+            ],
+            &quot;function_type&quot;: &quot;method&quot;,
+            &quot;yields&quot;: true,
+            &quot;source&quot;: {
+                &quot;line&quot;: 537,
+                &quot;path&quot;: &quot;src/DataFig/init.luau&quot;
+            }
+        },
+        {
+            &quot;name&quot;: &quot;Load&quot;,
+            &quot;desc&quot;: &quot;Loads a profile and returns a Promise.&quot;,
+            &quot;params&quot;: [
+                {
+                    &quot;name&quot;: &quot;userId&quot;,
+                    &quot;desc&quot;: &quot;&quot;,
+                    &quot;lua_type&quot;: &quot;number&quot;
+                },
+                {
+                    &quot;name&quot;: &quot;options&quot;,
+                    &quot;desc&quot;: &quot;&quot;,
+                    &quot;lua_type&quot;: &quot;{ readOnly: boolean? }?&quot;
+                }
+            ],
+            &quot;returns&quot;: [
+                {
+                    &quot;desc&quot;: &quot;&quot;,
+                    &quot;lua_type&quot;: &quot;Promise&quot;
+                }
+            ],
+            &quot;function_type&quot;: &quot;method&quot;,
+            &quot;source&quot;: {
+                &quot;line&quot;: 713,
+                &quot;path&quot;: &quot;src/DataFig/init.luau&quot;
+            }
+        },
+        {
+            &quot;name&quot;: &quot;GetProfile&quot;,
+            &quot;desc&quot;: &quot;Returns the active profile for a user, or nil.&quot;,
+            &quot;params&quot;: [
+                {
+                    &quot;name&quot;: &quot;userId&quot;,
+                    &quot;desc&quot;: &quot;&quot;,
+                    &quot;lua_type&quot;: &quot;number&quot;
+                }
+            ],
+            &quot;returns&quot;: [
+                {
+                    &quot;desc&quot;: &quot;&quot;,
+                    &quot;lua_type&quot;: &quot;Profile?&quot;
+                }
+            ],
+            &quot;function_type&quot;: &quot;method&quot;,
+            &quot;source&quot;: {
+                &quot;line&quot;: 725,
+                &quot;path&quot;: &quot;src/DataFig/init.luau&quot;
+            }
+        },
+        {
+            &quot;name&quot;: &quot;SaveAllAsync&quot;,
+            &quot;desc&quot;: &quot;Saves every active profile in parallel and yields.&quot;,
+            &quot;params&quot;: [
+                {
+                    &quot;name&quot;: &quot;options&quot;,
+                    &quot;desc&quot;: &quot;&quot;,
+                    &quot;lua_type&quot;: &quot;{ force: boolean }?&quot;
+                }
+            ],
+            &quot;returns&quot;: [
+                {
+                    &quot;desc&quot;: &quot;&quot;,
+                    &quot;lua_type&quot;: &quot;(boolean, any)&quot;
+                }
+            ],
+            &quot;function_type&quot;: &quot;method&quot;,
+            &quot;yields&quot;: true,
+            &quot;source&quot;: {
+                &quot;line&quot;: 1009,
+                &quot;path&quot;: &quot;src/DataFig/init.luau&quot;
+            }
+        },
+        {
+            &quot;name&quot;: &quot;SaveAll&quot;,
+            &quot;desc&quot;: &quot;Saves every active profile and returns a Promise.&quot;,
+            &quot;params&quot;: [
+                {
+                    &quot;name&quot;: &quot;options&quot;,
+                    &quot;desc&quot;: &quot;&quot;,
+                    &quot;lua_type&quot;: &quot;{ force: boolean }?&quot;
+                }
+            ],
+            &quot;returns&quot;: [
+                {
+                    &quot;desc&quot;: &quot;&quot;,
+                    &quot;lua_type&quot;: &quot;Promise&quot;
+                }
+            ],
+            &quot;function_type&quot;: &quot;method&quot;,
+            &quot;source&quot;: {
+                &quot;line&quot;: 1044,
+                &quot;path&quot;: &quot;src/DataFig/init.luau&quot;
+            }
+        },
+        {
+            &quot;name&quot;: &quot;WipeUserAsync&quot;,
+            &quot;desc&quot;: &quot;Wipes every DataFig record for a user: data, backups, global updates, the session\nlock, ordered leaderboard entries and the saved versions that Roblox lets DataFig\nremove.\n\nUse this for a Roblox data deletion request. Roblox keeps its own internal copies for\na time, and DataFig cannot reach those.&quot;,
+            &quot;params&quot;: [
+                {
+                    &quot;name&quot;: &quot;userId&quot;,
+                    &quot;desc&quot;: &quot;&quot;,
+                    &quot;lua_type&quot;: &quot;number&quot;
+                }
+            ],
+            &quot;returns&quot;: [
+                {
+                    &quot;desc&quot;: &quot;&quot;,
+                    &quot;lua_type&quot;: &quot;(boolean, any)&quot;
+                }
+            ],
+            &quot;function_type&quot;: &quot;method&quot;,
+            &quot;yields&quot;: true,
+            &quot;source&quot;: {
+                &quot;line&quot;: 1062,
+                &quot;path&quot;: &quot;src/DataFig/init.luau&quot;
+            }
+        },
+        {
+            &quot;name&quot;: &quot;WipeUser&quot;,
+            &quot;desc&quot;: &quot;Wipes every record for a user and returns a Promise.&quot;,
+            &quot;params&quot;: [
+                {
+                    &quot;name&quot;: &quot;userId&quot;,
+                    &quot;desc&quot;: &quot;&quot;,
+                    &quot;lua_type&quot;: &quot;number&quot;
+                }
+            ],
+            &quot;returns&quot;: [
+                {
+                    &quot;desc&quot;: &quot;&quot;,
+                    &quot;lua_type&quot;: &quot;Promise&quot;
+                }
+            ],
+            &quot;function_type&quot;: &quot;method&quot;,
+            &quot;source&quot;: {
+                &quot;line&quot;: 1117,
+                &quot;path&quot;: &quot;src/DataFig/init.luau&quot;
+            }
+        },
+        {
+            &quot;name&quot;: &quot;AddGlobalUpdateAsync&quot;,
+            &quot;desc&quot;: &quot;Adds a global update for a user. The update is stored and arrives on the next load,\neven when the player is offline.\n\n```lua\nstore:AddGlobalUpdateAsync(userId, \&quot;Gift\&quot;, { item = \&quot;Sword\&quot;, amount = 1 })\n```&quot;,
+            &quot;params&quot;: [
+                {
+                    &quot;name&quot;: &quot;userId&quot;,
+                    &quot;desc&quot;: &quot;&quot;,
+                    &quot;lua_type&quot;: &quot;number&quot;
+                },
+                {
+                    &quot;name&quot;: &quot;updateType&quot;,
+                    &quot;desc&quot;: &quot;&quot;,
+                    &quot;lua_type&quot;: &quot;string&quot;
+                },
+                {
+                    &quot;name&quot;: &quot;data&quot;,
+                    &quot;desc&quot;: &quot;&quot;,
+                    &quot;lua_type&quot;: &quot;any&quot;
+                }
+            ],
+            &quot;returns&quot;: [
+                {
+                    &quot;desc&quot;: &quot;&quot;,
+                    &quot;lua_type&quot;: &quot;(boolean, any)&quot;
+                }
+            ],
+            &quot;function_type&quot;: &quot;method&quot;,
+            &quot;yields&quot;: true,
+            &quot;source&quot;: {
+                &quot;line&quot;: 1137,
+                &quot;path&quot;: &quot;src/DataFig/init.luau&quot;
+            }
+        },
+        {
+            &quot;name&quot;: &quot;AddGlobalUpdate&quot;,
+            &quot;desc&quot;: &quot;Adds a global update and returns a Promise.&quot;,
+            &quot;params&quot;: [
+                {
+                    &quot;name&quot;: &quot;userId&quot;,
+                    &quot;desc&quot;: &quot;&quot;,
+                    &quot;lua_type&quot;: &quot;number&quot;
+                },
+                {
+                    &quot;name&quot;: &quot;updateType&quot;,
+                    &quot;desc&quot;: &quot;&quot;,
+                    &quot;lua_type&quot;: &quot;string&quot;
+                },
+                {
+                    &quot;name&quot;: &quot;data&quot;,
+                    &quot;desc&quot;: &quot;&quot;,
+                    &quot;lua_type&quot;: &quot;any&quot;
+                }
+            ],
+            &quot;returns&quot;: [
+                {
+                    &quot;desc&quot;: &quot;&quot;,
+                    &quot;lua_type&quot;: &quot;Promise&quot;
+                }
+            ],
+            &quot;function_type&quot;: &quot;method&quot;,
+            &quot;source&quot;: {
+                &quot;line&quot;: 1181,
+                &quot;path&quot;: &quot;src/DataFig/init.luau&quot;
+            }
+        },
+        {
+            &quot;name&quot;: &quot;GetGlobalUpdatesAsync&quot;,
+            &quot;desc&quot;: &quot;Returns the pending global updates for a user, online or offline.&quot;,
+            &quot;params&quot;: [
+                {
+                    &quot;name&quot;: &quot;userId&quot;,
+                    &quot;desc&quot;: &quot;&quot;,
+                    &quot;lua_type&quot;: &quot;number&quot;
+                }
+            ],
+            &quot;returns&quot;: [
+                {
+                    &quot;desc&quot;: &quot;&quot;,
+                    &quot;lua_type&quot;: &quot;(boolean, any)&quot;
+                }
+            ],
+            &quot;function_type&quot;: &quot;method&quot;,
+            &quot;yields&quot;: true,
+            &quot;source&quot;: {
+                &quot;line&quot;: 1194,
+                &quot;path&quot;: &quot;src/DataFig/init.luau&quot;
+            }
+        },
+        {
+            &quot;name&quot;: &quot;GetLeaderboard&quot;,
+            &quot;desc&quot;: &quot;Returns a cached leaderboard for this game.&quot;,
+            &quot;params&quot;: [
+                {
+                    &quot;name&quot;: &quot;name&quot;,
+                    &quot;desc&quot;: &quot;&quot;,
+                    &quot;lua_type&quot;: &quot;string&quot;
+                },
+                {
+                    &quot;name&quot;: &quot;options&quot;,
+                    &quot;desc&quot;: &quot;&quot;,
+                    &quot;lua_type&quot;: &quot;{ pageSize: number?, refreshInterval: number?, orderedDataStoreName: string? }?&quot;
+                }
+            ],
+            &quot;returns&quot;: [
+                {
+                    &quot;desc&quot;: &quot;&quot;,
+                    &quot;lua_type&quot;: &quot;Leaderboard&quot;
+                }
+            ],
+            &quot;function_type&quot;: &quot;method&quot;,
+            &quot;source&quot;: {
+                &quot;line&quot;: 1205,
+                &quot;path&quot;: &quot;src/DataFig/init.luau&quot;
+            }
+        },
+        {
+            &quot;name&quot;: &quot;GetChannel&quot;,
+            &quot;desc&quot;: &quot;Returns a cross server channel. Use it for live sync between servers, such as trades\nor party data.&quot;,
+            &quot;params&quot;: [
+                {
+                    &quot;name&quot;: &quot;name&quot;,
+                    &quot;desc&quot;: &quot;&quot;,
+                    &quot;lua_type&quot;: &quot;string&quot;
+                }
+            ],
+            &quot;returns&quot;: [
+                {
+                    &quot;desc&quot;: &quot;&quot;,
+                    &quot;lua_type&quot;: &quot;Messaging&quot;
+                }
+            ],
+            &quot;function_type&quot;: &quot;method&quot;,
+            &quot;source&quot;: {
+                &quot;line&quot;: 1232,
+                &quot;path&quot;: &quot;src/DataFig/init.luau&quot;
+            }
+        },
+        {
+            &quot;name&quot;: &quot;GetMetrics&quot;,
+            &quot;desc&quot;: &quot;Returns the live counters of this instance.&quot;,
+            &quot;params&quot;: [],
+            &quot;returns&quot;: [
+                {
+                    &quot;desc&quot;: &quot;&quot;,
+                    &quot;lua_type&quot;: &quot;{ [string]: any }&quot;
+                }
+            ],
+            &quot;function_type&quot;: &quot;method&quot;,
+            &quot;source&quot;: {
+                &quot;line&quot;: 1282,
+                &quot;path&quot;: &quot;src/DataFig/init.luau&quot;
+            }
+        },
+        {
+            &quot;name&quot;: &quot;EnableDebugOverlay&quot;,
+            &quot;desc&quot;: &quot;Publishes the counters for the client debug panel. Turn `config.debugOverlay` on in\na test place, not in a live game.&quot;,
+            &quot;params&quot;: [],
+            &quot;returns&quot;: [
+                {
+                    &quot;desc&quot;: &quot;&quot;,
+                    &quot;lua_type&quot;: &quot;()&quot;
+                }
+            ],
+            &quot;function_type&quot;: &quot;method&quot;,
+            &quot;source&quot;: {
+                &quot;line&quot;: 1304,
+                &quot;path&quot;: &quot;src/DataFig/init.luau&quot;
+            }
+        },
+        {
+            &quot;name&quot;: &quot;Shutdown&quot;,
+            &quot;desc&quot;: &quot;Saves every active profile in parallel and releases the session locks. DataFig calls\nthis from `BindToClose`.&quot;,
+            &quot;params&quot;: [
+                {
+                    &quot;name&quot;: &quot;timeout&quot;,
+                    &quot;desc&quot;: &quot;&quot;,
+                    &quot;lua_type&quot;: &quot;number?&quot;
+                }
+            ],
+            &quot;returns&quot;: [
+                {
+                    &quot;desc&quot;: &quot;&quot;,
+                    &quot;lua_type&quot;: &quot;()&quot;
+                }
+            ],
+            &quot;function_type&quot;: &quot;method&quot;,
+            &quot;yields&quot;: true,
+            &quot;source&quot;: {
+                &quot;line&quot;: 1328,
+                &quot;path&quot;: &quot;src/DataFig/init.luau&quot;
+            }
+        },
+        {
+            &quot;name&quot;: &quot;Destroy&quot;,
+            &quot;desc&quot;: &quot;Stops the loops and releases every resource. Profiles are not saved. Call\n`Shutdown` or release each profile first.&quot;,
+            &quot;params&quot;: [],
+            &quot;returns&quot;: [
+                {
+                    &quot;desc&quot;: &quot;&quot;,
+                    &quot;lua_type&quot;: &quot;()&quot;
+                }
+            ],
+            &quot;function_type&quot;: &quot;method&quot;,
+            &quot;source&quot;: {
+                &quot;line&quot;: 1383,
+                &quot;path&quot;: &quot;src/DataFig/init.luau&quot;
+            }
+        }
+    ],
+    &quot;properties&quot;: [],
+    &quot;types&quot;: [],
+    &quot;name&quot;: &quot;DataFig&quot;,
+    &quot;desc&quot;: &quot;DataFig holds every player profile for one server. Create one instance on the server\nand keep it in a module so every script uses the same one.\n\n```lua\nlocal DataFig = require(ReplicatedStorage.Packages.DataFig)\n\nlocal store = DataFig.new({\n\tname = \&quot;PlayerData\&quot;,\n\ttemplate = {\n\t\tCoins = 0,\n\t\tLevel = 1,\n\t\tInventory = {},\n\t},\n\tschema = {\n\t\tCoins = DataFig.types.number,\n\t\tLevel = DataFig.types.number,\n\t\tInventory = DataFig.types.dictionary(DataFig.types.number),\n\t},\n})\n\nlocal profile, err = store:LoadAsync(player.UserId)\n```\n\nDataFig is not a magic layer over DataStores. It uses the same DataStoreService\nlimits, and it cannot recover data that Roblox did not store. It does make the hard\nparts safe: locks, retries, the budget, migrations, validation and shutdown.&quot;,
+    &quot;source&quot;: {
+        &quot;line&quot;: 46,
+        &quot;path&quot;: &quot;src/DataFig/init.luau&quot;
+    }
+}</pre></details></div><div class="col col--3"><div class="tableOfContents_bqdL thin-scrollbar"><ul class="table-of-contents table-of-contents__left-border"><li><a href="#functions" class="table-of-contents__link toc-highlight">Functions</a><ul><li><a href="#AddGlobalUpdate" class="table-of-contents__link toc-highlight">:AddGlobalUpdate</a></li><li><a href="#AddGlobalUpdateAsync" class="table-of-contents__link toc-highlight">:AddGlobalUpdateAsync</a></li><li><a href="#Destroy" class="table-of-contents__link toc-highlight">:Destroy</a></li><li><a href="#EnableDebugOverlay" class="table-of-contents__link toc-highlight">:EnableDebugOverlay</a></li><li><a href="#GetChannel" class="table-of-contents__link toc-highlight">:GetChannel</a></li><li><a href="#GetGlobalUpdatesAsync" class="table-of-contents__link toc-highlight">:GetGlobalUpdatesAsync</a></li><li><a href="#GetLeaderboard" class="table-of-contents__link toc-highlight">:GetLeaderboard</a></li><li><a href="#GetMetrics" class="table-of-contents__link toc-highlight">:GetMetrics</a></li><li><a href="#GetProfile" class="table-of-contents__link toc-highlight">:GetProfile</a></li><li><a href="#IsMock" class="table-of-contents__link toc-highlight">:IsMock</a></li><li><a href="#Load" class="table-of-contents__link toc-highlight">:Load</a></li><li><a href="#LoadAsync" class="table-of-contents__link toc-highlight">:LoadAsync</a></li><li><a href="#SaveAll" class="table-of-contents__link toc-highlight">:SaveAll</a></li><li><a href="#SaveAllAsync" class="table-of-contents__link toc-highlight">:SaveAllAsync</a></li><li><a href="#Shutdown" class="table-of-contents__link toc-highlight">:Shutdown</a></li><li><a href="#WipeUser" class="table-of-contents__link toc-highlight">:WipeUser</a></li><li><a href="#WipeUserAsync" class="table-of-contents__link toc-highlight">:WipeUserAsync</a></li><li><a href="#new" class="table-of-contents__link toc-highlight">.new</a></li></ul></li></ul></div></div></div></div></main></div></div><footer class="theme-layout-footer footer footer--dark"><div class="container container-fluid"><div class="footer__bottom text--center"><div class="footer__copyright">MIT licensed. Built with Moonwave and Docusaurus.</div></div></div></footer></div>
+</body>
+</html>

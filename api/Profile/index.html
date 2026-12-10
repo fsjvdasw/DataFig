@@ -1,0 +1,853 @@
+<!doctype html>
+<html lang="en" dir="ltr" class="plugin-moonwave plugin-id-moonwave" data-has-hydrated="false">
+<head>
+<meta charset="UTF-8">
+<meta name="generator" content="Docusaurus v3.10.1">
+<title data-rh="true">Profile | DataFig</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:url" content="https://fsjvdasw.github.io/DataFig/api/Profile"><meta data-rh="true" property="og:locale" content="en"><meta data-rh="true" name="docusaurus_locale" content="en"><meta data-rh="true" name="docusaurus_tag" content="default"><meta data-rh="true" name="docsearch:language" content="en"><meta data-rh="true" name="docsearch:docusaurus_tag" content="default"><meta data-rh="true" property="og:title" content="Profile | DataFig"><meta data-rh="true" name="description" content="One player&#x27;s data. A Profile belongs to one server until it is released.
+
+Data changes fire `Changed`, so user interfaces and leaderstats can follow the data.
+Saving, releasing and transactions have a yielding version (`SaveAsync`) and a
+Promise version (`Save`)."><meta data-rh="true" property="og:description" content="One player&#x27;s data. A Profile belongs to one server until it is released.
+
+Data changes fire `Changed`, so user interfaces and leaderstats can follow the data.
+Saving, releasing and transactions have a yielding version (`SaveAsync`) and a
+Promise version (`Save`)."><link data-rh="true" rel="canonical" href="https://fsjvdasw.github.io/DataFig/api/Profile"><link data-rh="true" rel="alternate" href="https://fsjvdasw.github.io/DataFig/api/Profile" hreflang="en"><link data-rh="true" rel="alternate" href="https://fsjvdasw.github.io/DataFig/api/Profile" hreflang="x-default"><link rel="stylesheet" href="/DataFig/assets/css/styles.5ec48d9a.css">
+<script src="/DataFig/assets/js/runtime~main.2baf1542.js" defer="defer"></script>
+<script src="/DataFig/assets/js/main.b8feb796.js" defer="defer"></script>
+</head>
+<body>
+<svg style="display: none;"><defs>
+<symbol id="theme-svg-external-link" viewBox="0 0 24 24"><path fill="currentColor" d="M21 13v10h-21v-19h12v2h-10v15h17v-8h2zm3-12h-10.988l4.035 4-6.977 7.07 2.828 2.828 6.977-7.07 4.125 4.172v-11z"/></symbol>
+</defs></svg>
+<script>!function(){var t=function(){try{return new URLSearchParams(window.location.search).get("docusaurus-theme")}catch(t){}}()||function(){try{return window.localStorage.getItem("theme")}catch(t){}}();document.documentElement.setAttribute("data-theme",t||(window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")),document.documentElement.setAttribute("data-theme-choice",t||"system")}(),function(){try{const c=new URLSearchParams(window.location.search).entries();for(var[t,e]of c)if(t.startsWith("docusaurus-data-")){var a=t.replace("docusaurus-data-","data-");document.documentElement.setAttribute(a,e)}}catch(t){}}()</script><div id="__docusaurus"><div role="region" aria-label="Skip to main content"><a class="skipToContent_fXgn" href="#__docusaurus_skipToContent_fallback">Skip to main content</a></div><nav aria-label="Main" class="theme-layout-navbar navbar navbar--fixed-top"><div class="navbar__inner"><div class="theme-layout-navbar-left navbar__items"><button aria-label="Toggle navigation bar" aria-expanded="false" class="navbar__toggle clean-btn" type="button"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path stroke="currentColor" stroke-linecap="round" stroke-miterlimit="10" stroke-width="2" d="M4 7h22M4 15h22M4 23h22"></path></svg></button><a class="navbar__brand" href="/DataFig/"><b class="navbar__title text--truncate">DataFig</b></a><a class="navbar__item navbar__link" href="/DataFig/docs/intro">Docs</a><a aria-current="page" class="navbar__item navbar__link navbar__link--active" href="/DataFig/api/">API</a></div><div class="theme-layout-navbar-right navbar__items navbar__items--right"><a href="https://github.com/fsjvdasw/DataFig" target="_blank" rel="noopener noreferrer" class="navbar__item navbar__link">GitHub<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_nPIU"><use href="#theme-svg-external-link"></use></svg></a><div class="toggle_vylO colorModeToggle_DEke"><button class="clean-btn toggleButton_gllP toggleButtonDisabled_aARS" type="button" disabled="" title="system mode" aria-label="Switch between dark and light mode (currently system mode)"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="toggleIcon_g3eP lightToggleIcon_pyhR"><path fill="currentColor" d="M12,9c1.65,0,3,1.35,3,3s-1.35,3-3,3s-3-1.35-3-3S10.35,9,12,9 M12,7c-2.76,0-5,2.24-5,5s2.24,5,5,5s5-2.24,5-5 S14.76,7,12,7L12,7z M2,13l2,0c0.55,0,1-0.45,1-1s-0.45-1-1-1l-2,0c-0.55,0-1,0.45-1,1S1.45,13,2,13z M20,13l2,0c0.55,0,1-0.45,1-1 s-0.45-1-1-1l-2,0c-0.55,0-1,0.45-1,1S19.45,13,20,13z M11,2v2c0,0.55,0.45,1,1,1s1-0.45,1-1V2c0-0.55-0.45-1-1-1S11,1.45,11,2z M11,20v2c0,0.55,0.45,1,1,1s1-0.45,1-1v-2c0-0.55-0.45-1-1-1C11.45,19,11,19.45,11,20z M5.99,4.58c-0.39-0.39-1.03-0.39-1.41,0 c-0.39,0.39-0.39,1.03,0,1.41l1.06,1.06c0.39,0.39,1.03,0.39,1.41,0s0.39-1.03,0-1.41L5.99,4.58z M18.36,16.95 c-0.39-0.39-1.03-0.39-1.41,0c-0.39,0.39-0.39,1.03,0,1.41l1.06,1.06c0.39,0.39,1.03,0.39,1.41,0c0.39-0.39,0.39-1.03,0-1.41 L18.36,16.95z M19.42,5.99c0.39-0.39,0.39-1.03,0-1.41c-0.39-0.39-1.03-0.39-1.41,0l-1.06,1.06c-0.39,0.39-0.39,1.03,0,1.41 s1.03,0.39,1.41,0L19.42,5.99z M7.05,18.36c0.39-0.39,0.39-1.03,0-1.41c-0.39-0.39-1.03-0.39-1.41,0l-1.06,1.06 c-0.39,0.39-0.39,1.03,0,1.41s1.03,0.39,1.41,0L7.05,18.36z"></path></svg><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="toggleIcon_g3eP darkToggleIcon_wfgR"><path fill="currentColor" d="M9.37,5.51C9.19,6.15,9.1,6.82,9.1,7.5c0,4.08,3.32,7.4,7.4,7.4c0.68,0,1.35-0.09,1.99-0.27C17.45,17.19,14.93,19,12,19 c-3.86,0-7-3.14-7-7C5,9.07,6.81,6.55,9.37,5.51z M12,3c-4.97,0-9,4.03-9,9s4.03,9,9,9s9-4.03,9-9c0-0.46-0.04-0.92-0.1-1.36 c-0.98,1.37-2.58,2.26-4.4,2.26c-2.98,0-5.4-2.42-5.4-5.4c0-1.81,0.89-3.42,2.26-4.4C12.92,3.04,12.46,3,12,3L12,3z"></path></svg><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="toggleIcon_g3eP systemToggleIcon_QzmC"><path fill="currentColor" d="m12 21c4.971 0 9-4.029 9-9s-4.029-9-9-9-9 4.029-9 9 4.029 9 9 9zm4.95-13.95c1.313 1.313 2.05 3.093 2.05 4.95s-0.738 3.637-2.05 4.95c-1.313 1.313-3.093 2.05-4.95 2.05v-14c1.857 0 3.637 0.737 4.95 2.05z"></path></svg></button></div><div class="navbarSearchContainer_Bca1"><div class="navbar__search"><span aria-label="expand searchbar" role="button" class="search-icon" tabindex="0"></span><input id="search_input_react" type="search" placeholder="Loading..." aria-label="Search" class="navbar__search-input search-bar" disabled=""></div></div></div></div><div role="presentation" class="navbar-sidebar__backdrop"></div></nav><div id="__docusaurus_skipToContent_fallback" class="theme-layout-main main-wrapper mainWrapper_z2l0 docPageContainer_wNNk"><div class="docPage_Dpn1"><div class="docSidebarContainer_o_re"><div class="sidebar_njMd"><nav aria-label="Docs sidebar" class="menu thin-scrollbar menu_SIkG"><ul class="theme-doc-sidebar-menu menu__list"><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class="menu__link" href="/DataFig/api/DataFig"><span title="​Data​Fig" class="linkLabel_WmDU">​Data​Fig</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class="menu__link menu__link--active" aria-current="page" href="/DataFig/api/Profile"><span title="​Profile" class="linkLabel_WmDU">​Profile</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class="menu__link" href="/DataFig/api/Leaderboard"><span title="​Leaderboard" class="linkLabel_WmDU">​Leaderboard</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class="menu__link" href="/DataFig/api/MockStore"><span title="​Mock​Store" class="linkLabel_WmDU">​Mock​Store</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class="menu__link" href="/DataFig/api/Signal"><span title="​Signal" class="linkLabel_WmDU">​Signal</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class="menu__link" href="/DataFig/api/Promise"><span title="​Promise" class="linkLabel_WmDU">​Promise</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class="menu__link" href="/DataFig/api/Client"><span title="​Client" class="linkLabel_WmDU">​Client</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class="menu__link" href="/DataFig/api/Codec"><span title="​Codec" class="linkLabel_WmDU">​Codec</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class="menu__link" href="/DataFig/api/DataTypes"><span title="​Data​Types" class="linkLabel_WmDU">​Data​Types</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class="menu__link" href="/DataFig/api/DebugOverlay"><span title="​Debug​Overlay" class="linkLabel_WmDU">​Debug​Overlay</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class="menu__link" href="/DataFig/api/Logger"><span title="​Logger" class="linkLabel_WmDU">​Logger</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class="menu__link" href="/DataFig/api/Messaging"><span title="​Messaging" class="linkLabel_WmDU">​Messaging</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class="menu__link" href="/DataFig/api/Queue"><span title="​Queue" class="linkLabel_WmDU">​Queue</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class="menu__link" href="/DataFig/api/Replication"><span title="​Replication" class="linkLabel_WmDU">​Replication</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class="menu__link" href="/DataFig/api/Retry"><span title="​Retry" class="linkLabel_WmDU">​Retry</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class="menu__link" href="/DataFig/api/Schema"><span title="​Schema" class="linkLabel_WmDU">​Schema</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class="menu__link" href="/DataFig/api/Serializer"><span title="​Serializer" class="linkLabel_WmDU">​Serializer</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class="menu__link" href="/DataFig/api/Services"><span title="​Services" class="linkLabel_WmDU">​Services</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class="menu__link" href="/DataFig/api/Store"><span title="​Store" class="linkLabel_WmDU">​Store</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class="menu__link" href="/DataFig/api/Table"><span title="​Table" class="linkLabel_WmDU">​Table</span></a></li></ul></nav></div></div><main class="docMainContainer_HJE1"><div class="container padding-vert--lg"><div class="row"><div class="col docItemCol_MU3C"><div class="docItemContainer_Wv98"><article><div class="member_J0w1 markdown"><div class="tocCollapsible_ETCw theme-doc-toc-mobile tocMobile_oUs_"><button type="button" class="clean-btn tocCollapsibleButton_TO0P">On this page</button></div><header><h1 class="docTitle_mZRt" style="text-decoration:none"><span style="display:inline-block">Profile</span></h1><div class="luaClassTags_EipM"></div><div>
+<p>One player's data. A Profile belongs to one server until it is released.</p>
+<p>
+  Data changes fire <code>Changed</code>, so user interfaces and leaderstats can follow the data.
+  Saving, releasing and transactions have a yielding version (<code>SaveAsync</code>) and a
+  Promise version (<code>Save</code>).
+</p>
+</div></header><h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="properties">Properties<a href="#properties" class="hash-link" aria-label="Direct link to Properties" title="Direct link to Properties" translate="no">​</a></h2><div class="divider_rE5g"></div><h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="UserId"><code style="text-decoration:none">UserId</code><a href="#UserId" class="hash-link" aria-label="Direct link to UserId" title="Direct link to UserId" translate="no">​</a></h3><div class="repositoryDetailsContainer_BPdw"><a class="sourceButton_sEho" href="https://github.com/fsjvdasw/DataFig/blob/main/src/DataFig/Core/Profile.luau#L27"><div class="sourceButtonText_Vh0m">&lt;/&gt;</div></a></div><div class="memberString_GwaU"><code>Profile<!-- -->.<!-- -->UserId<!-- -->:<!-- --> </code> <code class="blue_P4bS">number</code></div><div>
+<p>The Roblox UserId of this profile.</p>
+</div><div class="divider_rE5g"></div><h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="Data"><code style="text-decoration:none">Data</code><a href="#Data" class="hash-link" aria-label="Direct link to Data" title="Direct link to Data" translate="no">​</a></h3><div class="repositoryDetailsContainer_BPdw"><a class="sourceButton_sEho" href="https://github.com/fsjvdasw/DataFig/blob/main/src/DataFig/Core/Profile.luau#L33"><div class="sourceButtonText_Vh0m">&lt;/&gt;</div></a></div><div class="memberString_GwaU"><code>Profile<!-- -->.<!-- -->Data<!-- -->:<!-- --> </code> <code class="purple_ieR2">{</code><span><code>[</code><code class="blue_P4bS">string</code><code>]</code></span><code>: </code><code class="blue_P4bS">any</code><code class="purple_ieR2">}</code></div><div>
+<p>The live data table. Change it through the methods.</p>
+</div><div class="divider_rE5g"></div><h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="SchemaVersion"><code style="text-decoration:none">SchemaVersion</code><a href="#SchemaVersion" class="hash-link" aria-label="Direct link to SchemaVersion" title="Direct link to SchemaVersion" translate="no">​</a></h3><div class="repositoryDetailsContainer_BPdw"><a class="sourceButton_sEho" href="https://github.com/fsjvdasw/DataFig/blob/main/src/DataFig/Core/Profile.luau#L39"><div class="sourceButtonText_Vh0m">&lt;/&gt;</div></a></div><div class="memberString_GwaU"><code>Profile<!-- -->.<!-- -->SchemaVersion<!-- -->:<!-- --> </code> <code class="blue_P4bS">number</code></div><div>
+<p>The version stored with the data.</p>
+</div><div class="divider_rE5g"></div><h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="IsActive"><code style="text-decoration:none">IsActive</code><a href="#IsActive" class="hash-link" aria-label="Direct link to IsActive" title="Direct link to IsActive" translate="no">​</a></h3><div class="repositoryDetailsContainer_BPdw"><a class="sourceButton_sEho" href="https://github.com/fsjvdasw/DataFig/blob/main/src/DataFig/Core/Profile.luau#L45"><div class="sourceButtonText_Vh0m">&lt;/&gt;</div></a></div><div class="memberString_GwaU"><code>Profile<!-- -->.<!-- -->IsActive<!-- -->:<!-- --> </code> <code class="blue_P4bS">boolean</code></div><div>
+<p>False after a release.</p>
+</div><div class="divider_rE5g"></div><h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="IsReadOnly"><code style="text-decoration:none">IsReadOnly</code><a href="#IsReadOnly" class="hash-link" aria-label="Direct link to IsReadOnly" title="Direct link to IsReadOnly" translate="no">​</a></h3><div class="repositoryDetailsContainer_BPdw"><a class="sourceButton_sEho" href="https://github.com/fsjvdasw/DataFig/blob/main/src/DataFig/Core/Profile.luau#L51"><div class="sourceButtonText_Vh0m">&lt;/&gt;</div></a></div><div class="memberString_GwaU"><code>Profile<!-- -->.<!-- -->IsReadOnly<!-- -->:<!-- --> </code> <code class="blue_P4bS">boolean</code></div><div>
+<p>True when the profile does not save.</p>
+</div><div class="divider_rE5g"></div><h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="IsMock"><code style="text-decoration:none">IsMock</code><a href="#IsMock" class="hash-link" aria-label="Direct link to IsMock" title="Direct link to IsMock" translate="no">​</a></h3><div class="repositoryDetailsContainer_BPdw"><a class="sourceButton_sEho" href="https://github.com/fsjvdasw/DataFig/blob/main/src/DataFig/Core/Profile.luau#L57"><div class="sourceButtonText_Vh0m">&lt;/&gt;</div></a></div><div class="memberString_GwaU"><code>Profile<!-- -->.<!-- -->IsMock<!-- -->:<!-- --> </code> <code class="blue_P4bS">boolean</code></div><div>
+<p>True when the mock store is in use.</p>
+</div><div class="divider_rE5g"></div><h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="IsNew"><code style="text-decoration:none">IsNew</code><a href="#IsNew" class="hash-link" aria-label="Direct link to IsNew" title="Direct link to IsNew" translate="no">​</a></h3><div class="repositoryDetailsContainer_BPdw"><a class="sourceButton_sEho" href="https://github.com/fsjvdasw/DataFig/blob/main/src/DataFig/Core/Profile.luau#L63"><div class="sourceButtonText_Vh0m">&lt;/&gt;</div></a></div><div class="memberString_GwaU"><code>Profile<!-- -->.<!-- -->IsNew<!-- -->:<!-- --> </code> <code class="blue_P4bS">boolean</code></div><div>
+<p>True when the player had no data before this load.</p>
+</div><div class="divider_rE5g"></div><h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="LastSavedAt"><code style="text-decoration:none">LastSavedAt</code><a href="#LastSavedAt" class="hash-link" aria-label="Direct link to LastSavedAt" title="Direct link to LastSavedAt" translate="no">​</a></h3><div class="repositoryDetailsContainer_BPdw"><a class="sourceButton_sEho" href="https://github.com/fsjvdasw/DataFig/blob/main/src/DataFig/Core/Profile.luau#L69"><div class="sourceButtonText_Vh0m">&lt;/&gt;</div></a></div><div class="memberString_GwaU"><code>Profile<!-- -->.<!-- -->LastSavedAt<!-- -->:<!-- --> </code> <code class="blue_P4bS">number</code></div><div>
+<p>Unix time of the last good save, or 0.</p>
+</div><div class="divider_rE5g"></div><h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="SaveCount"><code style="text-decoration:none">SaveCount</code><a href="#SaveCount" class="hash-link" aria-label="Direct link to SaveCount" title="Direct link to SaveCount" translate="no">​</a></h3><div class="repositoryDetailsContainer_BPdw"><a class="sourceButton_sEho" href="https://github.com/fsjvdasw/DataFig/blob/main/src/DataFig/Core/Profile.luau#L75"><div class="sourceButtonText_Vh0m">&lt;/&gt;</div></a></div><div class="memberString_GwaU"><code>Profile<!-- -->.<!-- -->SaveCount<!-- -->:<!-- --> </code> <code class="blue_P4bS">number</code></div><div>
+<p>Saves made in this session.</p>
+</div><div class="divider_rE5g"></div><h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="LockedBy"><code style="text-decoration:none">LockedBy</code><a href="#LockedBy" class="hash-link" aria-label="Direct link to LockedBy" title="Direct link to LockedBy" translate="no">​</a></h3><div class="repositoryDetailsContainer_BPdw"><a class="sourceButton_sEho" href="https://github.com/fsjvdasw/DataFig/blob/main/src/DataFig/Core/Profile.luau#L81"><div class="sourceButtonText_Vh0m">&lt;/&gt;</div></a></div><div class="memberString_GwaU"><code>Profile<!-- -->.<!-- -->LockedBy<!-- -->:<!-- --> </code> <code class="blue_P4bS">string</code></div><div>
+<p>The server that held the lock at load.</p>
+</div><h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="functions">Functions<a href="#functions" class="hash-link" aria-label="Direct link to Functions" title="Direct link to Functions" translate="no">​</a></h2><div class="divider_rE5g"></div><h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="Get"><code style="text-decoration:none">Get</code><a href="#Get" class="hash-link" aria-label="Direct link to Get" title="Direct link to Get" translate="no">​</a></h3><div class="repositoryDetailsContainer_BPdw"><a class="sourceButton_sEho" href="https://github.com/fsjvdasw/DataFig/blob/main/src/DataFig/Core/Profile.luau#L188"><div class="sourceButtonText_Vh0m">&lt;/&gt;</div></a></div><div class="memberString_GwaU"><code>Profile<!-- -->:</code><code class="green_DgR4">Get</code><code>(</code><code>key<!-- -->: </code><code class="blue_P4bS">string</code><code>) → </code><code class="blue_P4bS">any</code></div><div>
+<p>Returns a top level value.</p>
+</div><div class="divider_rE5g"></div><h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="Set"><code style="text-decoration:none">Set</code><a href="#Set" class="hash-link" aria-label="Direct link to Set" title="Direct link to Set" translate="no">​</a></h3><div class="repositoryDetailsContainer_BPdw"><a class="sourceButton_sEho" href="https://github.com/fsjvdasw/DataFig/blob/main/src/DataFig/Core/Profile.luau#L198"><div class="sourceButtonText_Vh0m">&lt;/&gt;</div></a></div><div class="memberString_GwaU"><code>Profile<!-- -->:</code><code class="green_DgR4">Set</code><code>(</code><div class="inset_uKQm"><div><code>key<!-- -->: </code><code class="blue_P4bS">string</code><code>,</code></div><div><code>value<!-- -->: </code><code class="blue_P4bS">any</code></div></div><code>) → </code><code>(</code><code>)</code></div><div>
+<p>Sets a top level value and fires <code>Changed</code>.</p>
+</div><div class="divider_rE5g"></div><h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="Increment"><code style="text-decoration:none">Increment</code><a href="#Increment" class="hash-link" aria-label="Direct link to Increment" title="Direct link to Increment" translate="no">​</a></h3><div class="repositoryDetailsContainer_BPdw"><a class="sourceButton_sEho" href="https://github.com/fsjvdasw/DataFig/blob/main/src/DataFig/Core/Profile.luau#L215"><div class="sourceButtonText_Vh0m">&lt;/&gt;</div></a></div><div class="memberString_GwaU"><code>Profile<!-- -->:</code><code class="green_DgR4">Increment</code><code>(</code><div class="inset_uKQm"><div><code>key<!-- -->: </code><code class="blue_P4bS">string</code><code>,</code></div><div><code>amount<!-- -->: </code><code class="blue_P4bS">number?</code></div></div><code>) → </code><code class="blue_P4bS">number</code></div><div>
+<p>Adds to a number and returns the new value.</p>
+</div><div class="divider_rE5g"></div><h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="Has"><code style="text-decoration:none">Has</code><a href="#Has" class="hash-link" aria-label="Direct link to Has" title="Direct link to Has" translate="no">​</a></h3><div class="repositoryDetailsContainer_BPdw"><a class="sourceButton_sEho" href="https://github.com/fsjvdasw/DataFig/blob/main/src/DataFig/Core/Profile.luau#L229"><div class="sourceButtonText_Vh0m">&lt;/&gt;</div></a></div><div class="memberString_GwaU"><code>Profile<!-- -->:</code><code class="green_DgR4">Has</code><code>(</code><code>key<!-- -->: </code><code class="blue_P4bS">string</code><code>) → </code><code class="blue_P4bS">boolean</code></div><div>
+<p>Returns true when the key has a value.</p>
+</div><div class="divider_rE5g"></div><h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="Remove"><code style="text-decoration:none">Remove</code><a href="#Remove" class="hash-link" aria-label="Direct link to Remove" title="Direct link to Remove" translate="no">​</a></h3><div class="repositoryDetailsContainer_BPdw"><a class="sourceButton_sEho" href="https://github.com/fsjvdasw/DataFig/blob/main/src/DataFig/Core/Profile.luau#L238"><div class="sourceButtonText_Vh0m">&lt;/&gt;</div></a></div><div class="memberString_GwaU"><code>Profile<!-- -->:</code><code class="green_DgR4">Remove</code><code>(</code><code>key<!-- -->: </code><code class="blue_P4bS">string</code><code>) → </code><code>(</code><code>)</code></div><div>
+<p>Removes a top level value and fires <code>Changed</code>.</p>
+</div><div class="divider_rE5g"></div><h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="Replace"><code style="text-decoration:none">Replace</code><a href="#Replace" class="hash-link" aria-label="Direct link to Replace" title="Direct link to Replace" translate="no">​</a></h3><div class="repositoryDetailsContainer_BPdw"><a class="sourceButton_sEho" href="https://github.com/fsjvdasw/DataFig/blob/main/src/DataFig/Core/Profile.luau#L249"><div class="sourceButtonText_Vh0m">&lt;/&gt;</div></a></div><div class="memberString_GwaU"><code>Profile<!-- -->:</code><code class="green_DgR4">Replace</code><code>(</code><code>data<!-- -->: </code><code class="purple_ieR2">{</code><span><code>[</code><code class="blue_P4bS">string</code><code>]</code></span><code>: </code><code class="blue_P4bS">any</code><code class="purple_ieR2">}</code><code>) → </code><code>(</code><code>)</code></div><div>
+<p>Replaces all data and fires <code>Changed</code> with a nil key.</p>
+</div><div class="divider_rE5g"></div><h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="Snapshot"><code style="text-decoration:none">Snapshot</code><a href="#Snapshot" class="hash-link" aria-label="Direct link to Snapshot" title="Direct link to Snapshot" translate="no">​</a></h3><div class="repositoryDetailsContainer_BPdw"><a class="sourceButton_sEho" href="https://github.com/fsjvdasw/DataFig/blob/main/src/DataFig/Core/Profile.luau#L264"><div class="sourceButtonText_Vh0m">&lt;/&gt;</div></a></div><div class="memberString_GwaU"><code>Profile<!-- -->:</code><code class="green_DgR4">Snapshot</code><code>(</code><code>) → </code><code class="purple_ieR2">{</code><span><code>[</code><code class="blue_P4bS">string</code><code>]</code></span><code>: </code><code class="blue_P4bS">any</code><code class="purple_ieR2">}</code></div><div>
+<p>Returns a deep copy of the data.</p>
+</div><div class="divider_rE5g"></div><h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="MarkDirty"><code style="text-decoration:none">MarkDirty</code><a href="#MarkDirty" class="hash-link" aria-label="Direct link to MarkDirty" title="Direct link to MarkDirty" translate="no">​</a></h3><div class="repositoryDetailsContainer_BPdw"><a class="sourceButton_sEho" href="https://github.com/fsjvdasw/DataFig/blob/main/src/DataFig/Core/Profile.luau#L274"><div class="sourceButtonText_Vh0m">&lt;/&gt;</div></a></div><div class="memberString_GwaU"><code>Profile<!-- -->:</code><code class="green_DgR4">MarkDirty</code><code>(</code><code>) → </code><code class="purple_ieR2">(</code><code class="purple_ieR2">)</code></div><div>
+<p>
+  Tells DataFig that the data changed. Use this after a direct change inside a nested
+  table, since DataFig cannot see that change on its own.
+</p>
+</div><div class="divider_rE5g"></div><h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="IsDirty"><code style="text-decoration:none">IsDirty</code><a href="#IsDirty" class="hash-link" aria-label="Direct link to IsDirty" title="Direct link to IsDirty" translate="no">​</a></h3><div class="repositoryDetailsContainer_BPdw"><a class="sourceButton_sEho" href="https://github.com/fsjvdasw/DataFig/blob/main/src/DataFig/Core/Profile.luau#L283"><div class="sourceButtonText_Vh0m">&lt;/&gt;</div></a></div><div class="memberString_GwaU"><code>Profile<!-- -->:</code><code class="green_DgR4">IsDirty</code><code>(</code><code>) → </code><code class="blue_P4bS">boolean</code></div><div>
+<p>Returns true when the data changed after the last save.</p>
+</div><div class="divider_rE5g"></div><h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="OnChanged"><code style="text-decoration:none">OnChanged</code><a href="#OnChanged" class="hash-link" aria-label="Direct link to OnChanged" title="Direct link to OnChanged" translate="no">​</a></h3><div class="repositoryDetailsContainer_BPdw"><a class="sourceButton_sEho" href="https://github.com/fsjvdasw/DataFig/blob/main/src/DataFig/Core/Profile.luau#L294"><div class="sourceButtonText_Vh0m">&lt;/&gt;</div></a></div><div class="memberString_GwaU"><code>Profile<!-- -->:</code><code class="green_DgR4">OnChanged</code><code>(</code><div class="inset_uKQm"><div><code>key<!-- -->: </code><code class="blue_P4bS">string?</code><code>,</code></div><div><code>callback<!-- -->: </code><code class="purple_ieR2">(</code><div class="inset_uKQm"><code>key<!-- -->: </code><code class="blue_P4bS">any</code><code class="purple_ieR2">,</code></div><div class="inset_uKQm"><code>value<!-- -->: </code><code class="blue_P4bS">any</code></div><code class="purple_ieR2">)</code><code class="purple_ieR2"> → </code><code class="purple_ieR2">(</code><code class="purple_ieR2">)</code></div></div><code>) → </code><code class="blue_P4bS">Connection</code></div><div>
+<p>Connects a callback to one key, or to every key when <code>key</code> is nil.</p>
+</div><div class="divider_rE5g"></div><h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="OnChange"><code style="text-decoration:none">OnChange</code><a href="#OnChange" class="hash-link" aria-label="Direct link to OnChange" title="Direct link to OnChange" translate="no">​</a></h3><div class="repositoryDetailsContainer_BPdw"><a class="sourceButton_sEho" href="https://github.com/fsjvdasw/DataFig/blob/main/src/DataFig/Core/Profile.luau#L313"><div class="sourceButtonText_Vh0m">&lt;/&gt;</div></a></div><div class="memberString_GwaU"><code>Profile<!-- -->:</code><code class="green_DgR4">OnChange</code><code>(</code><div class="inset_uKQm"><div><code>key<!-- -->: </code><code class="blue_P4bS">string?</code><code>,</code></div><div><code>callback<!-- -->: </code><code class="purple_ieR2">(</code><div class="inset_uKQm"><code>key<!-- -->: </code><code class="blue_P4bS">any</code><code class="purple_ieR2">,</code></div><div class="inset_uKQm"><code>value<!-- -->: </code><code class="blue_P4bS">any</code></div><code class="purple_ieR2">)</code><code class="purple_ieR2"> → </code><code class="purple_ieR2">(</code><code class="purple_ieR2">)</code></div></div><code>) → </code><code class="blue_P4bS">Connection</code></div><div>
+<p>Alias of <code>OnChanged</code>.</p>
+</div><div class="divider_rE5g"></div><h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="OnSave"><code style="text-decoration:none">OnSave</code><a href="#OnSave" class="hash-link" aria-label="Direct link to OnSave" title="Direct link to OnSave" translate="no">​</a></h3><div class="repositoryDetailsContainer_BPdw"><a class="sourceButton_sEho" href="https://github.com/fsjvdasw/DataFig/blob/main/src/DataFig/Core/Profile.luau#L323"><div class="sourceButtonText_Vh0m">&lt;/&gt;</div></a></div><div class="memberString_GwaU"><code>Profile<!-- -->:</code><code class="green_DgR4">OnSave</code><code>(</code><code>callback<!-- -->: </code><code class="purple_ieR2">(</code><code>profile<!-- -->: </code><code class="blue_P4bS">ProfileObject</code><code class="purple_ieR2">)</code><code class="purple_ieR2"> → </code><code class="purple_ieR2">(</code><code class="purple_ieR2">)</code><code>) → </code><code class="blue_P4bS">Connection</code></div><div>
+<p>Connects a callback that runs after a successful save.</p>
+</div><div class="divider_rE5g"></div><h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="OnRelease"><code style="text-decoration:none">OnRelease</code><a href="#OnRelease" class="hash-link" aria-label="Direct link to OnRelease" title="Direct link to OnRelease" translate="no">​</a></h3><div class="repositoryDetailsContainer_BPdw"><a class="sourceButton_sEho" href="https://github.com/fsjvdasw/DataFig/blob/main/src/DataFig/Core/Profile.luau#L333"><div class="sourceButtonText_Vh0m">&lt;/&gt;</div></a></div><div class="memberString_GwaU"><code>Profile<!-- -->:</code><code class="green_DgR4">OnRelease</code><code>(</code><code>callback<!-- -->: </code><code class="purple_ieR2">(</code><code>profile<!-- -->: </code><code class="blue_P4bS">ProfileObject</code><code class="purple_ieR2">)</code><code class="purple_ieR2"> → </code><code class="purple_ieR2">(</code><code class="purple_ieR2">)</code><code>) → </code><code class="blue_P4bS">Connection</code></div><div>
+<p>Connects a callback that runs when the profile is released.</p>
+</div><div class="divider_rE5g"></div><h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="OnGlobalUpdate"><code style="text-decoration:none">OnGlobalUpdate</code><a href="#OnGlobalUpdate" class="hash-link" aria-label="Direct link to OnGlobalUpdate" title="Direct link to OnGlobalUpdate" translate="no">​</a></h3><div class="repositoryDetailsContainer_BPdw"><a class="sourceButton_sEho" href="https://github.com/fsjvdasw/DataFig/blob/main/src/DataFig/Core/Profile.luau#L343"><div class="sourceButtonText_Vh0m">&lt;/&gt;</div></a></div><div class="memberString_GwaU"><code>Profile<!-- -->:</code><code class="green_DgR4">OnGlobalUpdate</code><code>(</code><code>callback<!-- -->: </code><code class="purple_ieR2">(</code><div class="inset_uKQm"><code>updateType<!-- -->: </code><code class="blue_P4bS">string</code><code class="purple_ieR2">,</code></div><div class="inset_uKQm"><code>data<!-- -->: </code><code class="blue_P4bS">any</code><code class="purple_ieR2">,</code></div><div class="inset_uKQm"><code>update<!-- -->: </code><code class="blue_P4bS">any</code></div><code class="purple_ieR2">)</code><code class="purple_ieR2"> → </code><code class="purple_ieR2">(</code><code class="purple_ieR2">)</code><code>) → </code><code class="blue_P4bS">Connection</code></div><div>
+<p>Connects a callback for a global update that arrives on load.</p>
+</div><div class="divider_rE5g"></div><h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="OnLockLost"><code style="text-decoration:none">OnLockLost</code><a href="#OnLockLost" class="hash-link" aria-label="Direct link to OnLockLost" title="Direct link to OnLockLost" translate="no">​</a></h3><div class="repositoryDetailsContainer_BPdw"><a class="sourceButton_sEho" href="https://github.com/fsjvdasw/DataFig/blob/main/src/DataFig/Core/Profile.luau#L353"><div class="sourceButtonText_Vh0m">&lt;/&gt;</div></a></div><div class="memberString_GwaU"><code>Profile<!-- -->:</code><code class="green_DgR4">OnLockLost</code><code>(</code><code>callback<!-- -->: </code><code class="purple_ieR2">(</code><code>reason<!-- -->: </code><code class="blue_P4bS">string</code><code class="purple_ieR2">)</code><code class="purple_ieR2"> → </code><code class="purple_ieR2">(</code><code class="purple_ieR2">)</code><code>) → </code><code class="blue_P4bS">Connection</code></div><div>
+<p>Connects a callback for the case where the session lock is lost.</p>
+</div><div class="divider_rE5g"></div><h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="SaveAsync"><code style="text-decoration:none">SaveAsync</code><a href="#SaveAsync" class="hash-link" aria-label="Direct link to SaveAsync" title="Direct link to SaveAsync" translate="no">​</a></h3><span class="badge_Ba2I" style="color:#f1c40f"><span class="badgeTooltip_cWXP">This is a yielding function. When called, it will pause the Lua thread that called the function until a result is ready to be returned, without interrupting other scripts.</span><span class="badgeToolTipTail_H9D_"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="#f1c40f" role="img" aria-label="This is a yielding function. When called, it will pause the Lua thread that called the function until a result is ready to be returned, without interrupting other scripts."><path d="M96.4 11.9c-1.4-2.5-4-4-6.9-4H10.8c-2.9 0-5.4 1.5-6.9 4-1.4 2.5-1.4 5.5 0 7.9L43.3 88c1.4 2.5 4 4 6.9 4 2.9 0 5.4-1.5 6.9-4l39.3-68.2c1.4-2.4 1.4-5.4 0-7.9zM46.3 54.5c1.1-1.1 2.3-1.6 3.8-1.6s2.8.5 3.8 1.6c1.1 1.1 1.6 2.3 1.6 3.8s-.5 2.8-1.6 3.8c-1.1 1.1-2.3 1.6-3.8 1.6s-2.8-.5-3.8-1.6c-1.1-1.1-1.6-2.3-1.6-3.8.1-1.5.6-2.8 1.6-3.8zm-.5-4.9V21.8h8.8v27.8h-8.8z"></path></svg> <!-- -->Yields</span></span><div class="repositoryDetailsContainer_BPdw"><a class="sourceButton_sEho" href="https://github.com/fsjvdasw/DataFig/blob/main/src/DataFig/Core/Profile.luau#L364"><div class="sourceButtonText_Vh0m">&lt;/&gt;</div></a></div><div class="memberString_GwaU"><code>Profile<!-- -->:</code><code class="green_DgR4">SaveAsync</code><code>(</code><code>options<!-- -->: </code><code class="blue_P4bS">any?</code><code>) → </code><code class="purple_ieR2">(</code><div class="inset_uKQm"><code class="blue_P4bS">boolean</code><code class="purple_ieR2">,</code></div><div class="inset_uKQm"><code class="blue_P4bS">any</code></div><code class="purple_ieR2">)</code></div><div>
+<p>Saves the profile and yields. Returns <code>true</code> on success, or <code>false</code> and an error.</p>
+</div><div class="divider_rE5g"></div><h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="Save"><code style="text-decoration:none">Save</code><a href="#Save" class="hash-link" aria-label="Direct link to Save" title="Direct link to Save" translate="no">​</a></h3><div class="repositoryDetailsContainer_BPdw"><a class="sourceButton_sEho" href="https://github.com/fsjvdasw/DataFig/blob/main/src/DataFig/Core/Profile.luau#L390"><div class="sourceButtonText_Vh0m">&lt;/&gt;</div></a></div><div class="memberString_GwaU"><code>Profile<!-- -->:</code><code class="green_DgR4">Save</code><code>(</code><code>options<!-- -->: </code><code class="blue_P4bS">any?</code><code>) → </code><code class="blue_P4bS"><a style="text-decoration:underline;color:inherit" href="/DataFig/api/Promise">Promise</a></code></div><div>
+<p>Saves the profile and returns a Promise.</p>
+</div><div class="divider_rE5g"></div><h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="ReleaseAsync"><code style="text-decoration:none">ReleaseAsync</code><a href="#ReleaseAsync" class="hash-link" aria-label="Direct link to ReleaseAsync" title="Direct link to ReleaseAsync" translate="no">​</a></h3><span class="badge_Ba2I" style="color:#f1c40f"><span class="badgeTooltip_cWXP">This is a yielding function. When called, it will pause the Lua thread that called the function until a result is ready to be returned, without interrupting other scripts.</span><span class="badgeToolTipTail_H9D_"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="#f1c40f" role="img" aria-label="This is a yielding function. When called, it will pause the Lua thread that called the function until a result is ready to be returned, without interrupting other scripts."><path d="M96.4 11.9c-1.4-2.5-4-4-6.9-4H10.8c-2.9 0-5.4 1.5-6.9 4-1.4 2.5-1.4 5.5 0 7.9L43.3 88c1.4 2.5 4 4 6.9 4 2.9 0 5.4-1.5 6.9-4l39.3-68.2c1.4-2.4 1.4-5.4 0-7.9zM46.3 54.5c1.1-1.1 2.3-1.6 3.8-1.6s2.8.5 3.8 1.6c1.1 1.1 1.6 2.3 1.6 3.8s-.5 2.8-1.6 3.8c-1.1 1.1-2.3 1.6-3.8 1.6s-2.8-.5-3.8-1.6c-1.1-1.1-1.6-2.3-1.6-3.8.1-1.5.6-2.8 1.6-3.8zm-.5-4.9V21.8h8.8v27.8h-8.8z"></path></svg> <!-- -->Yields</span></span><div class="repositoryDetailsContainer_BPdw"><a class="sourceButton_sEho" href="https://github.com/fsjvdasw/DataFig/blob/main/src/DataFig/Core/Profile.luau#L404"><div class="sourceButtonText_Vh0m">&lt;/&gt;</div></a></div><div class="memberString_GwaU"><code>Profile<!-- -->:</code><code class="green_DgR4">ReleaseAsync</code><code>(</code><code>options<!-- -->: </code><code class="blue_P4bS">any?</code><code>) → </code><code class="purple_ieR2">(</code><div class="inset_uKQm"><code class="blue_P4bS">boolean</code><code class="purple_ieR2">,</code></div><div class="inset_uKQm"><code class="blue_P4bS">any</code></div><code class="purple_ieR2">)</code></div><div>
+<p>
+  Saves the profile and releases the session lock, then fires <code>Released</code>.
+  The profile cannot be used after this call.
+</p>
+</div><div class="divider_rE5g"></div><h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="Release"><code style="text-decoration:none">Release</code><a href="#Release" class="hash-link" aria-label="Direct link to Release" title="Direct link to Release" translate="no">​</a></h3><div class="repositoryDetailsContainer_BPdw"><a class="sourceButton_sEho" href="https://github.com/fsjvdasw/DataFig/blob/main/src/DataFig/Core/Profile.luau#L425"><div class="sourceButtonText_Vh0m">&lt;/&gt;</div></a></div><div class="memberString_GwaU"><code>Profile<!-- -->:</code><code class="green_DgR4">Release</code><code>(</code><code>options<!-- -->: </code><code class="blue_P4bS">any?</code><code>) → </code><code class="blue_P4bS"><a style="text-decoration:underline;color:inherit" href="/DataFig/api/Promise">Promise</a></code></div><div>
+<p>Releases the profile and returns a Promise.</p>
+</div><div class="divider_rE5g"></div><h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="TransactionAsync"><code style="text-decoration:none">TransactionAsync</code><a href="#TransactionAsync" class="hash-link" aria-label="Direct link to TransactionAsync" title="Direct link to TransactionAsync" translate="no">​</a></h3><span class="badge_Ba2I" style="color:#f1c40f"><span class="badgeTooltip_cWXP">This is a yielding function. When called, it will pause the Lua thread that called the function until a result is ready to be returned, without interrupting other scripts.</span><span class="badgeToolTipTail_H9D_"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="#f1c40f" role="img" aria-label="This is a yielding function. When called, it will pause the Lua thread that called the function until a result is ready to be returned, without interrupting other scripts."><path d="M96.4 11.9c-1.4-2.5-4-4-6.9-4H10.8c-2.9 0-5.4 1.5-6.9 4-1.4 2.5-1.4 5.5 0 7.9L43.3 88c1.4 2.5 4 4 6.9 4 2.9 0 5.4-1.5 6.9-4l39.3-68.2c1.4-2.4 1.4-5.4 0-7.9zM46.3 54.5c1.1-1.1 2.3-1.6 3.8-1.6s2.8.5 3.8 1.6c1.1 1.1 1.6 2.3 1.6 3.8s-.5 2.8-1.6 3.8c-1.1 1.1-2.3 1.6-3.8 1.6s-2.8-.5-3.8-1.6c-1.1-1.1-1.6-2.3-1.6-3.8.1-1.5.6-2.8 1.6-3.8zm-.5-4.9V21.8h8.8v27.8h-8.8z"></path></svg> <!-- -->Yields</span></span><div class="repositoryDetailsContainer_BPdw"><a class="sourceButton_sEho" href="https://github.com/fsjvdasw/DataFig/blob/main/src/DataFig/Core/Profile.luau#L440"><div class="sourceButtonText_Vh0m">&lt;/&gt;</div></a></div><div class="memberString_GwaU"><code>Profile<!-- -->:</code><code class="green_DgR4">TransactionAsync</code><code>(</code><code>transform<!-- -->: </code><code class="purple_ieR2">(</code><code>data<!-- -->: </code><code class="blue_P4bS">any</code><code class="purple_ieR2">)</code><code class="purple_ieR2"> → </code><code class="blue_P4bS">any</code><code>) → </code><code class="purple_ieR2">(</code><div class="inset_uKQm"><code class="blue_P4bS">boolean</code><code class="purple_ieR2">,</code></div><div class="inset_uKQm"><code class="blue_P4bS">any</code></div><code class="purple_ieR2">)</code></div><div>
+<p>
+  Changes the stored data in one atomic step with <code>UpdateAsync</code>. The transform gets
+  the saved data and returns the new data, or nil to cancel. When it returns a value,
+  the change is all or nothing and the local data is replaced with the result.
+</p>
+</div><div class="divider_rE5g"></div><h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="Transaction"><code style="text-decoration:none">Transaction</code><a href="#Transaction" class="hash-link" aria-label="Direct link to Transaction" title="Direct link to Transaction" translate="no">​</a></h3><div class="repositoryDetailsContainer_BPdw"><a class="sourceButton_sEho" href="https://github.com/fsjvdasw/DataFig/blob/main/src/DataFig/Core/Profile.luau#L459"><div class="sourceButtonText_Vh0m">&lt;/&gt;</div></a></div><div class="memberString_GwaU"><code>Profile<!-- -->:</code><code class="green_DgR4">Transaction</code><code>(</code><code>transform<!-- -->: </code><code class="purple_ieR2">(</code><code>data<!-- -->: </code><code class="blue_P4bS">any</code><code class="purple_ieR2">)</code><code class="purple_ieR2"> → </code><code class="blue_P4bS">any</code><code>) → </code><code class="blue_P4bS"><a style="text-decoration:underline;color:inherit" href="/DataFig/api/Promise">Promise</a></code></div><div>
+<p>Runs a transaction and returns a Promise.</p>
+</div><div class="divider_rE5g"></div><h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="RollbackAsync"><code style="text-decoration:none">RollbackAsync</code><a href="#RollbackAsync" class="hash-link" aria-label="Direct link to RollbackAsync" title="Direct link to RollbackAsync" translate="no">​</a></h3><span class="badge_Ba2I" style="color:#f1c40f"><span class="badgeTooltip_cWXP">This is a yielding function. When called, it will pause the Lua thread that called the function until a result is ready to be returned, without interrupting other scripts.</span><span class="badgeToolTipTail_H9D_"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="#f1c40f" role="img" aria-label="This is a yielding function. When called, it will pause the Lua thread that called the function until a result is ready to be returned, without interrupting other scripts."><path d="M96.4 11.9c-1.4-2.5-4-4-6.9-4H10.8c-2.9 0-5.4 1.5-6.9 4-1.4 2.5-1.4 5.5 0 7.9L43.3 88c1.4 2.5 4 4 6.9 4 2.9 0 5.4-1.5 6.9-4l39.3-68.2c1.4-2.4 1.4-5.4 0-7.9zM46.3 54.5c1.1-1.1 2.3-1.6 3.8-1.6s2.8.5 3.8 1.6c1.1 1.1 1.6 2.3 1.6 3.8s-.5 2.8-1.6 3.8c-1.1 1.1-2.3 1.6-3.8 1.6s-2.8-.5-3.8-1.6c-1.1-1.1-1.6-2.3-1.6-3.8.1-1.5.6-2.8 1.6-3.8zm-.5-4.9V21.8h8.8v27.8h-8.8z"></path></svg> <!-- -->Yields</span></span><div class="repositoryDetailsContainer_BPdw"><a class="sourceButton_sEho" href="https://github.com/fsjvdasw/DataFig/blob/main/src/DataFig/Core/Profile.luau#L472"><div class="sourceButtonText_Vh0m">&lt;/&gt;</div></a></div><div class="memberString_GwaU"><code>Profile<!-- -->:</code><code class="green_DgR4">RollbackAsync</code><code>(</code><code>options<!-- -->: </code><code class="purple_ieR2">{</code><code>version<!-- -->: </code><code class="blue_P4bS">number?</code><code class="purple_ieR2">}</code><code class="blue_P4bS">?</code><code>) → </code><code class="purple_ieR2">(</code><div class="inset_uKQm"><code class="blue_P4bS">boolean</code><code class="purple_ieR2">,</code></div><div class="inset_uKQm"><code class="blue_P4bS">any</code></div><code class="purple_ieR2">)</code></div><div>
+<p>Restores the latest DataFig backup, or a Roblox version when <code>options.version</code> is set.</p>
+</div><div class="divider_rE5g"></div><h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="Rollback"><code style="text-decoration:none">Rollback</code><a href="#Rollback" class="hash-link" aria-label="Direct link to Rollback" title="Direct link to Rollback" translate="no">​</a></h3><div class="repositoryDetailsContainer_BPdw"><a class="sourceButton_sEho" href="https://github.com/fsjvdasw/DataFig/blob/main/src/DataFig/Core/Profile.luau#L482"><div class="sourceButtonText_Vh0m">&lt;/&gt;</div></a></div><div class="memberString_GwaU"><code>Profile<!-- -->:</code><code class="green_DgR4">Rollback</code><code>(</code><code>options<!-- -->: </code><code class="purple_ieR2">{</code><code>version<!-- -->: </code><code class="blue_P4bS">number?</code><code class="purple_ieR2">}</code><code class="blue_P4bS">?</code><code>) → </code><code class="blue_P4bS"><a style="text-decoration:underline;color:inherit" href="/DataFig/api/Promise">Promise</a></code></div><div>
+<p>Rolls back and returns a Promise.</p>
+</div><div class="divider_rE5g"></div><h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="GetVersionsAsync"><code style="text-decoration:none">GetVersionsAsync</code><a href="#GetVersionsAsync" class="hash-link" aria-label="Direct link to GetVersionsAsync" title="Direct link to GetVersionsAsync" translate="no">​</a></h3><span class="badge_Ba2I" style="color:#f1c40f"><span class="badgeTooltip_cWXP">This is a yielding function. When called, it will pause the Lua thread that called the function until a result is ready to be returned, without interrupting other scripts.</span><span class="badgeToolTipTail_H9D_"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="#f1c40f" role="img" aria-label="This is a yielding function. When called, it will pause the Lua thread that called the function until a result is ready to be returned, without interrupting other scripts."><path d="M96.4 11.9c-1.4-2.5-4-4-6.9-4H10.8c-2.9 0-5.4 1.5-6.9 4-1.4 2.5-1.4 5.5 0 7.9L43.3 88c1.4 2.5 4 4 6.9 4 2.9 0 5.4-1.5 6.9-4l39.3-68.2c1.4-2.4 1.4-5.4 0-7.9zM46.3 54.5c1.1-1.1 2.3-1.6 3.8-1.6s2.8.5 3.8 1.6c1.1 1.1 1.6 2.3 1.6 3.8s-.5 2.8-1.6 3.8c-1.1 1.1-2.3 1.6-3.8 1.6s-2.8-.5-3.8-1.6c-1.1-1.1-1.6-2.3-1.6-3.8.1-1.5.6-2.8 1.6-3.8zm-.5-4.9V21.8h8.8v27.8h-8.8z"></path></svg> <!-- -->Yields</span></span><div class="repositoryDetailsContainer_BPdw"><a class="sourceButton_sEho" href="https://github.com/fsjvdasw/DataFig/blob/main/src/DataFig/Core/Profile.luau#L494"><div class="sourceButtonText_Vh0m">&lt;/&gt;</div></a></div><div class="memberString_GwaU"><code>Profile<!-- -->:</code><code class="green_DgR4">GetVersionsAsync</code><code>(</code><code>) → </code><code class="purple_ieR2">(</code><div class="inset_uKQm"><code class="blue_P4bS">boolean</code><code class="purple_ieR2">,</code></div><div class="inset_uKQm"><code class="blue_P4bS">any</code></div><code class="purple_ieR2">)</code></div><div>
+<p>Returns the saved versions of this profile from Roblox.</p>
+</div><div class="divider_rE5g"></div><h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="GetGlobalUpdatesAsync"><code style="text-decoration:none">GetGlobalUpdatesAsync</code><a href="#GetGlobalUpdatesAsync" class="hash-link" aria-label="Direct link to GetGlobalUpdatesAsync" title="Direct link to GetGlobalUpdatesAsync" translate="no">​</a></h3><span class="badge_Ba2I" style="color:#f1c40f"><span class="badgeTooltip_cWXP">This is a yielding function. When called, it will pause the Lua thread that called the function until a result is ready to be returned, without interrupting other scripts.</span><span class="badgeToolTipTail_H9D_"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="#f1c40f" role="img" aria-label="This is a yielding function. When called, it will pause the Lua thread that called the function until a result is ready to be returned, without interrupting other scripts."><path d="M96.4 11.9c-1.4-2.5-4-4-6.9-4H10.8c-2.9 0-5.4 1.5-6.9 4-1.4 2.5-1.4 5.5 0 7.9L43.3 88c1.4 2.5 4 4 6.9 4 2.9 0 5.4-1.5 6.9-4l39.3-68.2c1.4-2.4 1.4-5.4 0-7.9zM46.3 54.5c1.1-1.1 2.3-1.6 3.8-1.6s2.8.5 3.8 1.6c1.1 1.1 1.6 2.3 1.6 3.8s-.5 2.8-1.6 3.8c-1.1 1.1-2.3 1.6-3.8 1.6s-2.8-.5-3.8-1.6c-1.1-1.1-1.6-2.3-1.6-3.8.1-1.5.6-2.8 1.6-3.8zm-.5-4.9V21.8h8.8v27.8h-8.8z"></path></svg> <!-- -->Yields</span></span><div class="repositoryDetailsContainer_BPdw"><a class="sourceButton_sEho" href="https://github.com/fsjvdasw/DataFig/blob/main/src/DataFig/Core/Profile.luau#L504"><div class="sourceButtonText_Vh0m">&lt;/&gt;</div></a></div><div class="memberString_GwaU"><code>Profile<!-- -->:</code><code class="green_DgR4">GetGlobalUpdatesAsync</code><code>(</code><code>) → </code><code class="purple_ieR2">(</code><div class="inset_uKQm"><code class="blue_P4bS">boolean</code><code class="purple_ieR2">,</code></div><div class="inset_uKQm"><code class="blue_P4bS">any</code></div><code class="purple_ieR2">)</code></div><div>
+<p>Returns the pending global updates from the last load.</p>
+</div><div class="divider_rE5g"></div><h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="MarkGlobalUpdateAppliedAsync"><code style="text-decoration:none">MarkGlobalUpdateAppliedAsync</code><a href="#MarkGlobalUpdateAppliedAsync" class="hash-link" aria-label="Direct link to MarkGlobalUpdateAppliedAsync" title="Direct link to MarkGlobalUpdateAppliedAsync" translate="no">​</a></h3><span class="badge_Ba2I" style="color:#f1c40f"><span class="badgeTooltip_cWXP">This is a yielding function. When called, it will pause the Lua thread that called the function until a result is ready to be returned, without interrupting other scripts.</span><span class="badgeToolTipTail_H9D_"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="#f1c40f" role="img" aria-label="This is a yielding function. When called, it will pause the Lua thread that called the function until a result is ready to be returned, without interrupting other scripts."><path d="M96.4 11.9c-1.4-2.5-4-4-6.9-4H10.8c-2.9 0-5.4 1.5-6.9 4-1.4 2.5-1.4 5.5 0 7.9L43.3 88c1.4 2.5 4 4 6.9 4 2.9 0 5.4-1.5 6.9-4l39.3-68.2c1.4-2.4 1.4-5.4 0-7.9zM46.3 54.5c1.1-1.1 2.3-1.6 3.8-1.6s2.8.5 3.8 1.6c1.1 1.1 1.6 2.3 1.6 3.8s-.5 2.8-1.6 3.8c-1.1 1.1-2.3 1.6-3.8 1.6s-2.8-.5-3.8-1.6c-1.1-1.1-1.6-2.3-1.6-3.8.1-1.5.6-2.8 1.6-3.8zm-.5-4.9V21.8h8.8v27.8h-8.8z"></path></svg> <!-- -->Yields</span></span><div class="repositoryDetailsContainer_BPdw"><a class="sourceButton_sEho" href="https://github.com/fsjvdasw/DataFig/blob/main/src/DataFig/Core/Profile.luau#L515"><div class="sourceButtonText_Vh0m">&lt;/&gt;</div></a></div><div class="memberString_GwaU"><code>Profile<!-- -->:</code><code class="green_DgR4">MarkGlobalUpdateAppliedAsync</code><code>(</code><code>id<!-- -->: </code><code class="blue_P4bS">string</code><code>) → </code><code class="purple_ieR2">(</code><div class="inset_uKQm"><code class="blue_P4bS">boolean</code><code class="purple_ieR2">,</code></div><div class="inset_uKQm"><code class="blue_P4bS">any</code></div><code class="purple_ieR2">)</code></div><div>
+<p>Marks a global update as applied so it does not run again.</p>
+</div><div class="divider_rE5g"></div><h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="Replicate"><code style="text-decoration:none">Replicate</code><a href="#Replicate" class="hash-link" aria-label="Direct link to Replicate" title="Direct link to Replicate" translate="no">​</a></h3><div class="repositoryDetailsContainer_BPdw"><a class="sourceButton_sEho" href="https://github.com/fsjvdasw/DataFig/blob/main/src/DataFig/Core/Profile.luau#L528"><div class="sourceButtonText_Vh0m">&lt;/&gt;</div></a></div><div class="memberString_GwaU"><code>Profile<!-- -->:</code><code class="green_DgR4">Replicate</code><code>(</code><code>keys<!-- -->: </code><code class="purple_ieR2">{</code><code class="blue_P4bS">string</code><code class="purple_ieR2">}</code><code class="blue_P4bS">?</code><code>) → </code><code>(</code><code>)</code></div><div>
+<p>Replicates a safe part of the data to this player's client. Pass nil to stop.</p>
+<pre class="language-lua"><code class="language-lua">profile<span class="token punctuation">:</span><span class="token function">Replicate</span><span class="token punctuation">(</span><span class="token punctuation">{</span> <span class="token string">"Coins"</span><span class="token punctuation">,</span> <span class="token string">"Level"</span> <span class="token punctuation">}</span><span class="token punctuation">)</span>
+</code></pre>
+</div><div class="divider_rE5g"></div><h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="Publish"><code style="text-decoration:none">Publish</code><a href="#Publish" class="hash-link" aria-label="Direct link to Publish" title="Direct link to Publish" translate="no">​</a></h3><div class="repositoryDetailsContainer_BPdw"><a class="sourceButton_sEho" href="https://github.com/fsjvdasw/DataFig/blob/main/src/DataFig/Core/Profile.luau#L540"><div class="sourceButtonText_Vh0m">&lt;/&gt;</div></a></div><div class="memberString_GwaU"><code>Profile<!-- -->:</code><code class="green_DgR4">Publish</code><code>(</code><code>) → </code><code class="purple_ieR2">(</code><code class="purple_ieR2">)</code></div><div>
+<p>Sends the profile data to the client again.</p>
+</div><div class="divider_rE5g"></div><h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="SetReadOnly"><code style="text-decoration:none">SetReadOnly</code><a href="#SetReadOnly" class="hash-link" aria-label="Direct link to SetReadOnly" title="Direct link to SetReadOnly" translate="no">​</a></h3><div class="repositoryDetailsContainer_BPdw"><a class="sourceButton_sEho" href="https://github.com/fsjvdasw/DataFig/blob/main/src/DataFig/Core/Profile.luau#L551"><div class="sourceButtonText_Vh0m">&lt;/&gt;</div></a></div><div class="memberString_GwaU"><code>Profile<!-- -->:</code><code class="green_DgR4">SetReadOnly</code><code>(</code><div class="inset_uKQm"><div><code>value<!-- -->: </code><code class="blue_P4bS">boolean</code><code>,</code></div><div><code>reason<!-- -->: </code><code class="blue_P4bS">string?</code></div></div><code>) → </code><code>(</code><code>)</code></div><div>
+<p>
+  Turns read only mode on or off. A read only profile loads and plays, but it never
+  writes to the DataStore.
+</p>
+</div><div class="divider_rE5g"></div><h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="Clear"><code style="text-decoration:none">Clear</code><a href="#Clear" class="hash-link" aria-label="Direct link to Clear" title="Direct link to Clear" translate="no">​</a></h3><div class="repositoryDetailsContainer_BPdw"><a class="sourceButton_sEho" href="https://github.com/fsjvdasw/DataFig/blob/main/src/DataFig/Core/Profile.luau#L563"><div class="sourceButtonText_Vh0m">&lt;/&gt;</div></a></div><div class="memberString_GwaU"><code>Profile<!-- -->:</code><code class="green_DgR4">Clear</code><code>(</code><code>) → </code><code class="purple_ieR2">(</code><code class="purple_ieR2">)</code></div><div>
+<p>Removes every value from the data. The next save writes this empty table.</p>
+</div></div></article></div><details><summary>Show raw api</summary><pre style="max-width:100%;white-space:pre-wrap">{
+    &quot;functions&quot;: [
+        {
+            &quot;name&quot;: &quot;Get&quot;,
+            &quot;desc&quot;: &quot;Returns a top level value.&quot;,
+            &quot;params&quot;: [
+                {
+                    &quot;name&quot;: &quot;key&quot;,
+                    &quot;desc&quot;: &quot;&quot;,
+                    &quot;lua_type&quot;: &quot;string&quot;
+                }
+            ],
+            &quot;returns&quot;: [
+                {
+                    &quot;desc&quot;: &quot;&quot;,
+                    &quot;lua_type&quot;: &quot;any&quot;
+                }
+            ],
+            &quot;function_type&quot;: &quot;method&quot;,
+            &quot;source&quot;: {
+                &quot;line&quot;: 188,
+                &quot;path&quot;: &quot;src/DataFig/Core/Profile.luau&quot;
+            }
+        },
+        {
+            &quot;name&quot;: &quot;Set&quot;,
+            &quot;desc&quot;: &quot;Sets a top level value and fires `Changed`.&quot;,
+            &quot;params&quot;: [
+                {
+                    &quot;name&quot;: &quot;key&quot;,
+                    &quot;desc&quot;: &quot;&quot;,
+                    &quot;lua_type&quot;: &quot;string&quot;
+                },
+                {
+                    &quot;name&quot;: &quot;value&quot;,
+                    &quot;desc&quot;: &quot;&quot;,
+                    &quot;lua_type&quot;: &quot;any&quot;
+                }
+            ],
+            &quot;returns&quot;: [],
+            &quot;function_type&quot;: &quot;method&quot;,
+            &quot;source&quot;: {
+                &quot;line&quot;: 198,
+                &quot;path&quot;: &quot;src/DataFig/Core/Profile.luau&quot;
+            }
+        },
+        {
+            &quot;name&quot;: &quot;Increment&quot;,
+            &quot;desc&quot;: &quot;Adds to a number and returns the new value.&quot;,
+            &quot;params&quot;: [
+                {
+                    &quot;name&quot;: &quot;key&quot;,
+                    &quot;desc&quot;: &quot;&quot;,
+                    &quot;lua_type&quot;: &quot;string&quot;
+                },
+                {
+                    &quot;name&quot;: &quot;amount&quot;,
+                    &quot;desc&quot;: &quot;&quot;,
+                    &quot;lua_type&quot;: &quot;number?&quot;
+                }
+            ],
+            &quot;returns&quot;: [
+                {
+                    &quot;desc&quot;: &quot;&quot;,
+                    &quot;lua_type&quot;: &quot;number&quot;
+                }
+            ],
+            &quot;function_type&quot;: &quot;method&quot;,
+            &quot;source&quot;: {
+                &quot;line&quot;: 215,
+                &quot;path&quot;: &quot;src/DataFig/Core/Profile.luau&quot;
+            }
+        },
+        {
+            &quot;name&quot;: &quot;Has&quot;,
+            &quot;desc&quot;: &quot;Returns true when the key has a value.&quot;,
+            &quot;params&quot;: [
+                {
+                    &quot;name&quot;: &quot;key&quot;,
+                    &quot;desc&quot;: &quot;&quot;,
+                    &quot;lua_type&quot;: &quot;string&quot;
+                }
+            ],
+            &quot;returns&quot;: [
+                {
+                    &quot;desc&quot;: &quot;&quot;,
+                    &quot;lua_type&quot;: &quot;boolean&quot;
+                }
+            ],
+            &quot;function_type&quot;: &quot;method&quot;,
+            &quot;source&quot;: {
+                &quot;line&quot;: 229,
+                &quot;path&quot;: &quot;src/DataFig/Core/Profile.luau&quot;
+            }
+        },
+        {
+            &quot;name&quot;: &quot;Remove&quot;,
+            &quot;desc&quot;: &quot;Removes a top level value and fires `Changed`.&quot;,
+            &quot;params&quot;: [
+                {
+                    &quot;name&quot;: &quot;key&quot;,
+                    &quot;desc&quot;: &quot;&quot;,
+                    &quot;lua_type&quot;: &quot;string&quot;
+                }
+            ],
+            &quot;returns&quot;: [],
+            &quot;function_type&quot;: &quot;method&quot;,
+            &quot;source&quot;: {
+                &quot;line&quot;: 238,
+                &quot;path&quot;: &quot;src/DataFig/Core/Profile.luau&quot;
+            }
+        },
+        {
+            &quot;name&quot;: &quot;Replace&quot;,
+            &quot;desc&quot;: &quot;Replaces all data and fires `Changed` with a nil key.&quot;,
+            &quot;params&quot;: [
+                {
+                    &quot;name&quot;: &quot;data&quot;,
+                    &quot;desc&quot;: &quot;&quot;,
+                    &quot;lua_type&quot;: &quot;{ [string]: any }&quot;
+                }
+            ],
+            &quot;returns&quot;: [],
+            &quot;function_type&quot;: &quot;method&quot;,
+            &quot;source&quot;: {
+                &quot;line&quot;: 249,
+                &quot;path&quot;: &quot;src/DataFig/Core/Profile.luau&quot;
+            }
+        },
+        {
+            &quot;name&quot;: &quot;Snapshot&quot;,
+            &quot;desc&quot;: &quot;Returns a deep copy of the data.&quot;,
+            &quot;params&quot;: [],
+            &quot;returns&quot;: [
+                {
+                    &quot;desc&quot;: &quot;&quot;,
+                    &quot;lua_type&quot;: &quot;{ [string]: any }&quot;
+                }
+            ],
+            &quot;function_type&quot;: &quot;method&quot;,
+            &quot;source&quot;: {
+                &quot;line&quot;: 264,
+                &quot;path&quot;: &quot;src/DataFig/Core/Profile.luau&quot;
+            }
+        },
+        {
+            &quot;name&quot;: &quot;MarkDirty&quot;,
+            &quot;desc&quot;: &quot;Tells DataFig that the data changed. Use this after a direct change inside a nested\ntable, since DataFig cannot see that change on its own.&quot;,
+            &quot;params&quot;: [],
+            &quot;returns&quot;: [
+                {
+                    &quot;desc&quot;: &quot;&quot;,
+                    &quot;lua_type&quot;: &quot;()&quot;
+                }
+            ],
+            &quot;function_type&quot;: &quot;method&quot;,
+            &quot;source&quot;: {
+                &quot;line&quot;: 274,
+                &quot;path&quot;: &quot;src/DataFig/Core/Profile.luau&quot;
+            }
+        },
+        {
+            &quot;name&quot;: &quot;IsDirty&quot;,
+            &quot;desc&quot;: &quot;Returns true when the data changed after the last save.&quot;,
+            &quot;params&quot;: [],
+            &quot;returns&quot;: [
+                {
+                    &quot;desc&quot;: &quot;&quot;,
+                    &quot;lua_type&quot;: &quot;boolean&quot;
+                }
+            ],
+            &quot;function_type&quot;: &quot;method&quot;,
+            &quot;source&quot;: {
+                &quot;line&quot;: 283,
+                &quot;path&quot;: &quot;src/DataFig/Core/Profile.luau&quot;
+            }
+        },
+        {
+            &quot;name&quot;: &quot;OnChanged&quot;,
+            &quot;desc&quot;: &quot;Connects a callback to one key, or to every key when `key` is nil.&quot;,
+            &quot;params&quot;: [
+                {
+                    &quot;name&quot;: &quot;key&quot;,
+                    &quot;desc&quot;: &quot;&quot;,
+                    &quot;lua_type&quot;: &quot;string?&quot;
+                },
+                {
+                    &quot;name&quot;: &quot;callback&quot;,
+                    &quot;desc&quot;: &quot;&quot;,
+                    &quot;lua_type&quot;: &quot;(key: any, value: any) -&gt; ()&quot;
+                }
+            ],
+            &quot;returns&quot;: [
+                {
+                    &quot;desc&quot;: &quot;&quot;,
+                    &quot;lua_type&quot;: &quot;Connection&quot;
+                }
+            ],
+            &quot;function_type&quot;: &quot;method&quot;,
+            &quot;source&quot;: {
+                &quot;line&quot;: 294,
+                &quot;path&quot;: &quot;src/DataFig/Core/Profile.luau&quot;
+            }
+        },
+        {
+            &quot;name&quot;: &quot;OnChange&quot;,
+            &quot;desc&quot;: &quot;Alias of `OnChanged`.&quot;,
+            &quot;params&quot;: [
+                {
+                    &quot;name&quot;: &quot;key&quot;,
+                    &quot;desc&quot;: &quot;&quot;,
+                    &quot;lua_type&quot;: &quot;string?&quot;
+                },
+                {
+                    &quot;name&quot;: &quot;callback&quot;,
+                    &quot;desc&quot;: &quot;&quot;,
+                    &quot;lua_type&quot;: &quot;(key: any, value: any) -&gt; ()&quot;
+                }
+            ],
+            &quot;returns&quot;: [
+                {
+                    &quot;desc&quot;: &quot;&quot;,
+                    &quot;lua_type&quot;: &quot;Connection&quot;
+                }
+            ],
+            &quot;function_type&quot;: &quot;method&quot;,
+            &quot;source&quot;: {
+                &quot;line&quot;: 313,
+                &quot;path&quot;: &quot;src/DataFig/Core/Profile.luau&quot;
+            }
+        },
+        {
+            &quot;name&quot;: &quot;OnSave&quot;,
+            &quot;desc&quot;: &quot;Connects a callback that runs after a successful save.&quot;,
+            &quot;params&quot;: [
+                {
+                    &quot;name&quot;: &quot;callback&quot;,
+                    &quot;desc&quot;: &quot;&quot;,
+                    &quot;lua_type&quot;: &quot;(profile: ProfileObject) -&gt; ()&quot;
+                }
+            ],
+            &quot;returns&quot;: [
+                {
+                    &quot;desc&quot;: &quot;&quot;,
+                    &quot;lua_type&quot;: &quot;Connection&quot;
+                }
+            ],
+            &quot;function_type&quot;: &quot;method&quot;,
+            &quot;source&quot;: {
+                &quot;line&quot;: 323,
+                &quot;path&quot;: &quot;src/DataFig/Core/Profile.luau&quot;
+            }
+        },
+        {
+            &quot;name&quot;: &quot;OnRelease&quot;,
+            &quot;desc&quot;: &quot;Connects a callback that runs when the profile is released.&quot;,
+            &quot;params&quot;: [
+                {
+                    &quot;name&quot;: &quot;callback&quot;,
+                    &quot;desc&quot;: &quot;&quot;,
+                    &quot;lua_type&quot;: &quot;(profile: ProfileObject) -&gt; ()&quot;
+                }
+            ],
+            &quot;returns&quot;: [
+                {
+                    &quot;desc&quot;: &quot;&quot;,
+                    &quot;lua_type&quot;: &quot;Connection&quot;
+                }
+            ],
+            &quot;function_type&quot;: &quot;method&quot;,
+            &quot;source&quot;: {
+                &quot;line&quot;: 333,
+                &quot;path&quot;: &quot;src/DataFig/Core/Profile.luau&quot;
+            }
+        },
+        {
+            &quot;name&quot;: &quot;OnGlobalUpdate&quot;,
+            &quot;desc&quot;: &quot;Connects a callback for a global update that arrives on load.&quot;,
+            &quot;params&quot;: [
+                {
+                    &quot;name&quot;: &quot;callback&quot;,
+                    &quot;desc&quot;: &quot;&quot;,
+                    &quot;lua_type&quot;: &quot;(updateType: string, data: any, update: any) -&gt; ()&quot;
+                }
+            ],
+            &quot;returns&quot;: [
+                {
+                    &quot;desc&quot;: &quot;&quot;,
+                    &quot;lua_type&quot;: &quot;Connection&quot;
+                }
+            ],
+            &quot;function_type&quot;: &quot;method&quot;,
+            &quot;source&quot;: {
+                &quot;line&quot;: 343,
+                &quot;path&quot;: &quot;src/DataFig/Core/Profile.luau&quot;
+            }
+        },
+        {
+            &quot;name&quot;: &quot;OnLockLost&quot;,
+            &quot;desc&quot;: &quot;Connects a callback for the case where the session lock is lost.&quot;,
+            &quot;params&quot;: [
+                {
+                    &quot;name&quot;: &quot;callback&quot;,
+                    &quot;desc&quot;: &quot;&quot;,
+                    &quot;lua_type&quot;: &quot;(reason: string) -&gt; ()&quot;
+                }
+            ],
+            &quot;returns&quot;: [
+                {
+                    &quot;desc&quot;: &quot;&quot;,
+                    &quot;lua_type&quot;: &quot;Connection&quot;
+                }
+            ],
+            &quot;function_type&quot;: &quot;method&quot;,
+            &quot;source&quot;: {
+                &quot;line&quot;: 353,
+                &quot;path&quot;: &quot;src/DataFig/Core/Profile.luau&quot;
+            }
+        },
+        {
+            &quot;name&quot;: &quot;SaveAsync&quot;,
+            &quot;desc&quot;: &quot;Saves the profile and yields. Returns `true` on success, or `false` and an error.&quot;,
+            &quot;params&quot;: [
+                {
+                    &quot;name&quot;: &quot;options&quot;,
+                    &quot;desc&quot;: &quot;&quot;,
+                    &quot;lua_type&quot;: &quot;any?&quot;
+                }
+            ],
+            &quot;returns&quot;: [
+                {
+                    &quot;desc&quot;: &quot;&quot;,
+                    &quot;lua_type&quot;: &quot;(boolean, any)&quot;
+                }
+            ],
+            &quot;function_type&quot;: &quot;method&quot;,
+            &quot;yields&quot;: true,
+            &quot;source&quot;: {
+                &quot;line&quot;: 364,
+                &quot;path&quot;: &quot;src/DataFig/Core/Profile.luau&quot;
+            }
+        },
+        {
+            &quot;name&quot;: &quot;Save&quot;,
+            &quot;desc&quot;: &quot;Saves the profile and returns a Promise.&quot;,
+            &quot;params&quot;: [
+                {
+                    &quot;name&quot;: &quot;options&quot;,
+                    &quot;desc&quot;: &quot;&quot;,
+                    &quot;lua_type&quot;: &quot;any?&quot;
+                }
+            ],
+            &quot;returns&quot;: [
+                {
+                    &quot;desc&quot;: &quot;&quot;,
+                    &quot;lua_type&quot;: &quot;Promise&quot;
+                }
+            ],
+            &quot;function_type&quot;: &quot;method&quot;,
+            &quot;source&quot;: {
+                &quot;line&quot;: 390,
+                &quot;path&quot;: &quot;src/DataFig/Core/Profile.luau&quot;
+            }
+        },
+        {
+            &quot;name&quot;: &quot;ReleaseAsync&quot;,
+            &quot;desc&quot;: &quot;Saves the profile and releases the session lock, then fires `Released`.\nThe profile cannot be used after this call.&quot;,
+            &quot;params&quot;: [
+                {
+                    &quot;name&quot;: &quot;options&quot;,
+                    &quot;desc&quot;: &quot;&quot;,
+                    &quot;lua_type&quot;: &quot;any?&quot;
+                }
+            ],
+            &quot;returns&quot;: [
+                {
+                    &quot;desc&quot;: &quot;&quot;,
+                    &quot;lua_type&quot;: &quot;(boolean, any)&quot;
+                }
+            ],
+            &quot;function_type&quot;: &quot;method&quot;,
+            &quot;yields&quot;: true,
+            &quot;source&quot;: {
+                &quot;line&quot;: 404,
+                &quot;path&quot;: &quot;src/DataFig/Core/Profile.luau&quot;
+            }
+        },
+        {
+            &quot;name&quot;: &quot;Release&quot;,
+            &quot;desc&quot;: &quot;Releases the profile and returns a Promise.&quot;,
+            &quot;params&quot;: [
+                {
+                    &quot;name&quot;: &quot;options&quot;,
+                    &quot;desc&quot;: &quot;&quot;,
+                    &quot;lua_type&quot;: &quot;any?&quot;
+                }
+            ],
+            &quot;returns&quot;: [
+                {
+                    &quot;desc&quot;: &quot;&quot;,
+                    &quot;lua_type&quot;: &quot;Promise&quot;
+                }
+            ],
+            &quot;function_type&quot;: &quot;method&quot;,
+            &quot;source&quot;: {
+                &quot;line&quot;: 425,
+                &quot;path&quot;: &quot;src/DataFig/Core/Profile.luau&quot;
+            }
+        },
+        {
+            &quot;name&quot;: &quot;TransactionAsync&quot;,
+            &quot;desc&quot;: &quot;Changes the stored data in one atomic step with `UpdateAsync`. The transform gets\nthe saved data and returns the new data, or nil to cancel. When it returns a value,\nthe change is all or nothing and the local data is replaced with the result.&quot;,
+            &quot;params&quot;: [
+                {
+                    &quot;name&quot;: &quot;transform&quot;,
+                    &quot;desc&quot;: &quot;&quot;,
+                    &quot;lua_type&quot;: &quot;(data: any) -&gt; any&quot;
+                }
+            ],
+            &quot;returns&quot;: [
+                {
+                    &quot;desc&quot;: &quot;&quot;,
+                    &quot;lua_type&quot;: &quot;(boolean, any)&quot;
+                }
+            ],
+            &quot;function_type&quot;: &quot;method&quot;,
+            &quot;yields&quot;: true,
+            &quot;source&quot;: {
+                &quot;line&quot;: 440,
+                &quot;path&quot;: &quot;src/DataFig/Core/Profile.luau&quot;
+            }
+        },
+        {
+            &quot;name&quot;: &quot;Transaction&quot;,
+            &quot;desc&quot;: &quot;Runs a transaction and returns a Promise.&quot;,
+            &quot;params&quot;: [
+                {
+                    &quot;name&quot;: &quot;transform&quot;,
+                    &quot;desc&quot;: &quot;&quot;,
+                    &quot;lua_type&quot;: &quot;(data: any) -&gt; any&quot;
+                }
+            ],
+            &quot;returns&quot;: [
+                {
+                    &quot;desc&quot;: &quot;&quot;,
+                    &quot;lua_type&quot;: &quot;Promise&quot;
+                }
+            ],
+            &quot;function_type&quot;: &quot;method&quot;,
+            &quot;source&quot;: {
+                &quot;line&quot;: 459,
+                &quot;path&quot;: &quot;src/DataFig/Core/Profile.luau&quot;
+            }
+        },
+        {
+            &quot;name&quot;: &quot;RollbackAsync&quot;,
+            &quot;desc&quot;: &quot;Restores the latest DataFig backup, or a Roblox version when `options.version` is set.&quot;,
+            &quot;params&quot;: [
+                {
+                    &quot;name&quot;: &quot;options&quot;,
+                    &quot;desc&quot;: &quot;&quot;,
+                    &quot;lua_type&quot;: &quot;{ version: number? }?&quot;
+                }
+            ],
+            &quot;returns&quot;: [
+                {
+                    &quot;desc&quot;: &quot;&quot;,
+                    &quot;lua_type&quot;: &quot;(boolean, any)&quot;
+                }
+            ],
+            &quot;function_type&quot;: &quot;method&quot;,
+            &quot;yields&quot;: true,
+            &quot;source&quot;: {
+                &quot;line&quot;: 472,
+                &quot;path&quot;: &quot;src/DataFig/Core/Profile.luau&quot;
+            }
+        },
+        {
+            &quot;name&quot;: &quot;Rollback&quot;,
+            &quot;desc&quot;: &quot;Rolls back and returns a Promise.&quot;,
+            &quot;params&quot;: [
+                {
+                    &quot;name&quot;: &quot;options&quot;,
+                    &quot;desc&quot;: &quot;&quot;,
+                    &quot;lua_type&quot;: &quot;{ version: number? }?&quot;
+                }
+            ],
+            &quot;returns&quot;: [
+                {
+                    &quot;desc&quot;: &quot;&quot;,
+                    &quot;lua_type&quot;: &quot;Promise&quot;
+                }
+            ],
+            &quot;function_type&quot;: &quot;method&quot;,
+            &quot;source&quot;: {
+                &quot;line&quot;: 482,
+                &quot;path&quot;: &quot;src/DataFig/Core/Profile.luau&quot;
+            }
+        },
+        {
+            &quot;name&quot;: &quot;GetVersionsAsync&quot;,
+            &quot;desc&quot;: &quot;Returns the saved versions of this profile from Roblox.&quot;,
+            &quot;params&quot;: [],
+            &quot;returns&quot;: [
+                {
+                    &quot;desc&quot;: &quot;&quot;,
+                    &quot;lua_type&quot;: &quot;(boolean, any)&quot;
+                }
+            ],
+            &quot;function_type&quot;: &quot;method&quot;,
+            &quot;yields&quot;: true,
+            &quot;source&quot;: {
+                &quot;line&quot;: 494,
+                &quot;path&quot;: &quot;src/DataFig/Core/Profile.luau&quot;
+            }
+        },
+        {
+            &quot;name&quot;: &quot;GetGlobalUpdatesAsync&quot;,
+            &quot;desc&quot;: &quot;Returns the pending global updates from the last load.&quot;,
+            &quot;params&quot;: [],
+            &quot;returns&quot;: [
+                {
+                    &quot;desc&quot;: &quot;&quot;,
+                    &quot;lua_type&quot;: &quot;(boolean, any)&quot;
+                }
+            ],
+            &quot;function_type&quot;: &quot;method&quot;,
+            &quot;yields&quot;: true,
+            &quot;source&quot;: {
+                &quot;line&quot;: 504,
+                &quot;path&quot;: &quot;src/DataFig/Core/Profile.luau&quot;
+            }
+        },
+        {
+            &quot;name&quot;: &quot;MarkGlobalUpdateAppliedAsync&quot;,
+            &quot;desc&quot;: &quot;Marks a global update as applied so it does not run again.&quot;,
+            &quot;params&quot;: [
+                {
+                    &quot;name&quot;: &quot;id&quot;,
+                    &quot;desc&quot;: &quot;&quot;,
+                    &quot;lua_type&quot;: &quot;string&quot;
+                }
+            ],
+            &quot;returns&quot;: [
+                {
+                    &quot;desc&quot;: &quot;&quot;,
+                    &quot;lua_type&quot;: &quot;(boolean, any)&quot;
+                }
+            ],
+            &quot;function_type&quot;: &quot;method&quot;,
+            &quot;yields&quot;: true,
+            &quot;source&quot;: {
+                &quot;line&quot;: 515,
+                &quot;path&quot;: &quot;src/DataFig/Core/Profile.luau&quot;
+            }
+        },
+        {
+            &quot;name&quot;: &quot;Replicate&quot;,
+            &quot;desc&quot;: &quot;Replicates a safe part of the data to this player&#x27;s client. Pass nil to stop.\n\n```lua\nprofile:Replicate({ \&quot;Coins\&quot;, \&quot;Level\&quot; })\n```&quot;,
+            &quot;params&quot;: [
+                {
+                    &quot;name&quot;: &quot;keys&quot;,
+                    &quot;desc&quot;: &quot;&quot;,
+                    &quot;lua_type&quot;: &quot;{ string }?&quot;
+                }
+            ],
+            &quot;returns&quot;: [],
+            &quot;function_type&quot;: &quot;method&quot;,
+            &quot;source&quot;: {
+                &quot;line&quot;: 528,
+                &quot;path&quot;: &quot;src/DataFig/Core/Profile.luau&quot;
+            }
+        },
+        {
+            &quot;name&quot;: &quot;Publish&quot;,
+            &quot;desc&quot;: &quot;Sends the profile data to the client again.&quot;,
+            &quot;params&quot;: [],
+            &quot;returns&quot;: [
+                {
+                    &quot;desc&quot;: &quot;&quot;,
+                    &quot;lua_type&quot;: &quot;()&quot;
+                }
+            ],
+            &quot;function_type&quot;: &quot;method&quot;,
+            &quot;source&quot;: {
+                &quot;line&quot;: 540,
+                &quot;path&quot;: &quot;src/DataFig/Core/Profile.luau&quot;
+            }
+        },
+        {
+            &quot;name&quot;: &quot;SetReadOnly&quot;,
+            &quot;desc&quot;: &quot;Turns read only mode on or off. A read only profile loads and plays, but it never\nwrites to the DataStore.&quot;,
+            &quot;params&quot;: [
+                {
+                    &quot;name&quot;: &quot;value&quot;,
+                    &quot;desc&quot;: &quot;&quot;,
+                    &quot;lua_type&quot;: &quot;boolean&quot;
+                },
+                {
+                    &quot;name&quot;: &quot;reason&quot;,
+                    &quot;desc&quot;: &quot;&quot;,
+                    &quot;lua_type&quot;: &quot;string?&quot;
+                }
+            ],
+            &quot;returns&quot;: [],
+            &quot;function_type&quot;: &quot;method&quot;,
+            &quot;source&quot;: {
+                &quot;line&quot;: 551,
+                &quot;path&quot;: &quot;src/DataFig/Core/Profile.luau&quot;
+            }
+        },
+        {
+            &quot;name&quot;: &quot;Clear&quot;,
+            &quot;desc&quot;: &quot;Removes every value from the data. The next save writes this empty table.&quot;,
+            &quot;params&quot;: [],
+            &quot;returns&quot;: [
+                {
+                    &quot;desc&quot;: &quot;&quot;,
+                    &quot;lua_type&quot;: &quot;()&quot;
+                }
+            ],
+            &quot;function_type&quot;: &quot;method&quot;,
+            &quot;source&quot;: {
+                &quot;line&quot;: 563,
+                &quot;path&quot;: &quot;src/DataFig/Core/Profile.luau&quot;
+            }
+        }
+    ],
+    &quot;properties&quot;: [
+        {
+            &quot;name&quot;: &quot;UserId&quot;,
+            &quot;desc&quot;: &quot;The Roblox UserId of this profile.&quot;,
+            &quot;lua_type&quot;: &quot;number&quot;,
+            &quot;source&quot;: {
+                &quot;line&quot;: 27,
+                &quot;path&quot;: &quot;src/DataFig/Core/Profile.luau&quot;
+            }
+        },
+        {
+            &quot;name&quot;: &quot;Data&quot;,
+            &quot;desc&quot;: &quot;The live data table. Change it through the methods.&quot;,
+            &quot;lua_type&quot;: &quot;{[string]: any}&quot;,
+            &quot;source&quot;: {
+                &quot;line&quot;: 33,
+                &quot;path&quot;: &quot;src/DataFig/Core/Profile.luau&quot;
+            }
+        },
+        {
+            &quot;name&quot;: &quot;SchemaVersion&quot;,
+            &quot;desc&quot;: &quot;The version stored with the data.&quot;,
+            &quot;lua_type&quot;: &quot;number&quot;,
+            &quot;source&quot;: {
+                &quot;line&quot;: 39,
+                &quot;path&quot;: &quot;src/DataFig/Core/Profile.luau&quot;
+            }
+        },
+        {
+            &quot;name&quot;: &quot;IsActive&quot;,
+            &quot;desc&quot;: &quot;False after a release.&quot;,
+            &quot;lua_type&quot;: &quot;boolean&quot;,
+            &quot;source&quot;: {
+                &quot;line&quot;: 45,
+                &quot;path&quot;: &quot;src/DataFig/Core/Profile.luau&quot;
+            }
+        },
+        {
+            &quot;name&quot;: &quot;IsReadOnly&quot;,
+            &quot;desc&quot;: &quot;True when the profile does not save.&quot;,
+            &quot;lua_type&quot;: &quot;boolean&quot;,
+            &quot;source&quot;: {
+                &quot;line&quot;: 51,
+                &quot;path&quot;: &quot;src/DataFig/Core/Profile.luau&quot;
+            }
+        },
+        {
+            &quot;name&quot;: &quot;IsMock&quot;,
+            &quot;desc&quot;: &quot;True when the mock store is in use.&quot;,
+            &quot;lua_type&quot;: &quot;boolean&quot;,
+            &quot;source&quot;: {
+                &quot;line&quot;: 57,
+                &quot;path&quot;: &quot;src/DataFig/Core/Profile.luau&quot;
+            }
+        },
+        {
+            &quot;name&quot;: &quot;IsNew&quot;,
+            &quot;desc&quot;: &quot;True when the player had no data before this load.&quot;,
+            &quot;lua_type&quot;: &quot;boolean&quot;,
+            &quot;source&quot;: {
+                &quot;line&quot;: 63,
+                &quot;path&quot;: &quot;src/DataFig/Core/Profile.luau&quot;
+            }
+        },
+        {
+            &quot;name&quot;: &quot;LastSavedAt&quot;,
+            &quot;desc&quot;: &quot;Unix time of the last good save, or 0.&quot;,
+            &quot;lua_type&quot;: &quot;number&quot;,
+            &quot;source&quot;: {
+                &quot;line&quot;: 69,
+                &quot;path&quot;: &quot;src/DataFig/Core/Profile.luau&quot;
+            }
+        },
+        {
+            &quot;name&quot;: &quot;SaveCount&quot;,
+            &quot;desc&quot;: &quot;Saves made in this session.&quot;,
+            &quot;lua_type&quot;: &quot;number&quot;,
+            &quot;source&quot;: {
+                &quot;line&quot;: 75,
+                &quot;path&quot;: &quot;src/DataFig/Core/Profile.luau&quot;
+            }
+        },
+        {
+            &quot;name&quot;: &quot;LockedBy&quot;,
+            &quot;desc&quot;: &quot;The server that held the lock at load.&quot;,
+            &quot;lua_type&quot;: &quot;string&quot;,
+            &quot;source&quot;: {
+                &quot;line&quot;: 81,
+                &quot;path&quot;: &quot;src/DataFig/Core/Profile.luau&quot;
+            }
+        }
+    ],
+    &quot;types&quot;: [],
+    &quot;name&quot;: &quot;Profile&quot;,
+    &quot;desc&quot;: &quot;One player&#x27;s data. A Profile belongs to one server until it is released.\n\nData changes fire `Changed`, so user interfaces and leaderstats can follow the data.\nSaving, releasing and transactions have a yielding version (`SaveAsync`) and a\nPromise version (`Save`).&quot;,
+    &quot;source&quot;: {
+        &quot;line&quot;: 19,
+        &quot;path&quot;: &quot;src/DataFig/Core/Profile.luau&quot;
+    }
+}</pre></details></div><div class="col col--3"><div class="tableOfContents_bqdL thin-scrollbar"><ul class="table-of-contents table-of-contents__left-border"><li><a href="#properties" class="table-of-contents__link toc-highlight">Properties</a><ul><li><a href="#Data" class="table-of-contents__link toc-highlight">Data</a></li><li><a href="#IsActive" class="table-of-contents__link toc-highlight">IsActive</a></li><li><a href="#IsMock" class="table-of-contents__link toc-highlight">IsMock</a></li><li><a href="#IsNew" class="table-of-contents__link toc-highlight">IsNew</a></li><li><a href="#IsReadOnly" class="table-of-contents__link toc-highlight">IsReadOnly</a></li><li><a href="#LastSavedAt" class="table-of-contents__link toc-highlight">LastSavedAt</a></li><li><a href="#LockedBy" class="table-of-contents__link toc-highlight">LockedBy</a></li><li><a href="#SaveCount" class="table-of-contents__link toc-highlight">SaveCount</a></li><li><a href="#SchemaVersion" class="table-of-contents__link toc-highlight">SchemaVersion</a></li><li><a href="#UserId" class="table-of-contents__link toc-highlight">UserId</a></li></ul></li><li><a href="#functions" class="table-of-contents__link toc-highlight">Functions</a><ul><li><a href="#Clear" class="table-of-contents__link toc-highlight">:Clear</a></li><li><a href="#Get" class="table-of-contents__link toc-highlight">:Get</a></li><li><a href="#GetGlobalUpdatesAsync" class="table-of-contents__link toc-highlight">:GetGlobalUpdatesAsync</a></li><li><a href="#GetVersionsAsync" class="table-of-contents__link toc-highlight">:GetVersionsAsync</a></li><li><a href="#Has" class="table-of-contents__link toc-highlight">:Has</a></li><li><a href="#Increment" class="table-of-contents__link toc-highlight">:Increment</a></li><li><a href="#IsDirty" class="table-of-contents__link toc-highlight">:IsDirty</a></li><li><a href="#MarkDirty" class="table-of-contents__link toc-highlight">:MarkDirty</a></li><li><a href="#MarkGlobalUpdateAppliedAsync" class="table-of-contents__link toc-highlight">:MarkGlobalUpdateAppliedAsync</a></li><li><a href="#OnChange" class="table-of-contents__link toc-highlight">:OnChange</a></li><li><a href="#OnChanged" class="table-of-contents__link toc-highlight">:OnChanged</a></li><li><a href="#OnGlobalUpdate" class="table-of-contents__link toc-highlight">:OnGlobalUpdate</a></li><li><a href="#OnLockLost" class="table-of-contents__link toc-highlight">:OnLockLost</a></li><li><a href="#OnRelease" class="table-of-contents__link toc-highlight">:OnRelease</a></li><li><a href="#OnSave" class="table-of-contents__link toc-highlight">:OnSave</a></li><li><a href="#Publish" class="table-of-contents__link toc-highlight">:Publish</a></li><li><a href="#Release" class="table-of-contents__link toc-highlight">:Release</a></li><li><a href="#ReleaseAsync" class="table-of-contents__link toc-highlight">:ReleaseAsync</a></li><li><a href="#Remove" class="table-of-contents__link toc-highlight">:Remove</a></li><li><a href="#Replace" class="table-of-contents__link toc-highlight">:Replace</a></li><li><a href="#Replicate" class="table-of-contents__link toc-highlight">:Replicate</a></li><li><a href="#Rollback" class="table-of-contents__link toc-highlight">:Rollback</a></li><li><a href="#RollbackAsync" class="table-of-contents__link toc-highlight">:RollbackAsync</a></li><li><a href="#Save" class="table-of-contents__link toc-highlight">:Save</a></li><li><a href="#SaveAsync" class="table-of-contents__link toc-highlight">:SaveAsync</a></li><li><a href="#Set" class="table-of-contents__link toc-highlight">:Set</a></li><li><a href="#SetReadOnly" class="table-of-contents__link toc-highlight">:SetReadOnly</a></li><li><a href="#Snapshot" class="table-of-contents__link toc-highlight">:Snapshot</a></li><li><a href="#Transaction" class="table-of-contents__link toc-highlight">:Transaction</a></li><li><a href="#TransactionAsync" class="table-of-contents__link toc-highlight">:TransactionAsync</a></li></ul></li></ul></div></div></div></div></main></div></div><footer class="theme-layout-footer footer footer--dark"><div class="container container-fluid"><div class="footer__bottom text--center"><div class="footer__copyright">MIT licensed. Built with Moonwave and Docusaurus.</div></div></div></footer></div>
+</body>
+</html>
