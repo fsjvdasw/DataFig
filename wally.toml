@@ -1,0 +1,11 @@
+[package]
+name = "fsjvdasw/datafig"
+description = "A production focused replacement for DataStoreService with session locking, retries, schema migration, backups, global updates and more."
+version = "0.1.0"
+license = "MIT"
+authors = ["fsjvdasw"]
+realm = "shared"
+registry = "https://github.com/UpliftGames/wally-index"
+
+[place]
+shared = "src"

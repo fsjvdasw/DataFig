@@ -1,0 +1,12 @@
+title = "DataFig"
+gitRepoUrl = "https://github.com/fsjvdasw/DataFig"
+gitSourceBranch = "main"
+classOrder = ["DataFig", "Profile", "Leaderboard", "MockStore", "Signal", "Promise"]
+
+[docusaurus]
+tagline = "A safer replacement for DataStoreService"
+onBrokenLinks = "warn"
+
+[footer]
+style = "dark"
+copyright = "MIT licensed. Built with Moonwave and Docusaurus."

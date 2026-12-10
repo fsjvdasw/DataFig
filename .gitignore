@@ -1,0 +1,13 @@
+/Packages
+/ServerPackages
+/DevPackages
+/build
+/DataFig.rbxm
+/sourcemap.json
+/verify
+*.rbxl
+*.rbxlx
+*.rbxl.lock
+*.rbxlx.lock
+*.sourcemap.json
+/node_modules
