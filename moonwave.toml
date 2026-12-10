@@ -1,7 +1,25 @@
 title = "DataFig"
 gitRepoUrl = "https://github.com/fsjvdasw/DataFig"
 gitSourceBranch = "main"
-classOrder = ["DataFig", "Profile", "Leaderboard", "MockStore", "Signal", "Promise"]
+changelog = true
+
+[[classOrder]]
+section = "Core"
+collapsed = false
+classes = ["DataFig", "Profile"]
+
+[[classOrder]]
+section = "Features"
+classes = ["Leaderboard"]
+
+[[classOrder]]
+section = "Utilities"
+classes = ["MockStore", "Signal", "Promise"]
+
+[docusaurus]
+tagline = "A safer replacement for DataStoreService"
+onBrokenLinks = "warn"
+onBrokenMarkdownLinks = "warn"
 
 [home]
 enabled = true
@@ -16,13 +34,46 @@ title = "Schemas & Migrations"
 description = "Runtime type validation, deep template reconciliation, built-in Roblox datatype serialization, and ordered version migrations."
 
 [[home.features]]
-title = "Full Feature Set"
-description = "Rolling backups with one-call rollback, offline global updates, cross-server channels, cached leaderboards, and wipe helpers."
+title = "Backups & Rollback"
+description = "Rolling backups, access to Roblox's own versions, and one-call rollback when a save goes wrong."
 
-[docusaurus]
-tagline = "A safer replacement for DataStoreService"
-onBrokenLinks = "warn"
+[[home.features]]
+title = "Cross-Server Tools"
+description = "Offline global updates, MessagingService channels, and cached leaderboards across every server."
+
+[[home.features]]
+title = "Studio-Friendly"
+description = "An in-memory mock store lets you develop and test without enabling API access, plus Promise and signal APIs."
+
+[[home.features]]
+title = "Privacy Ready"
+description = "A one-call wipe helper removes a user's data, backups, global updates, locks and leaderboard entries."
+
+[[navbar.items]]
+href = "https://wally.run/package/fsjvdasw/datafig"
+label = "Wally"
+position = "right"
+
+[[navbar.items]]
+href = "https://github.com/fsjvdasw/DataFig/releases"
+label = "Releases"
+position = "right"
 
 [footer]
 style = "dark"
-copyright = "MIT licensed. Built with Moonwave and Docusaurus."
+copyright = "MIT licensed. Copyright © 2026 fsjvdasw. Built with Moonwave and Docusaurus."
+
+[[footer.links]]
+title = "Project"
+
+[[footer.links.items]]
+label = "GitHub"
+href = "https://github.com/fsjvdasw/DataFig"
+
+[[footer.links.items]]
+label = "Wally Package"
+href = "https://wally.run/package/fsjvdasw/datafig"
+
+[[footer.links.items]]
+label = "Releases"
+href = "https://github.com/fsjvdasw/DataFig/releases"
